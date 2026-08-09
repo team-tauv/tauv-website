@@ -28,8 +28,10 @@ export function SponsorMarquee({ sponsors }: { sponsors: Sponsors }) {
         </p>
       </div>
 
-      {/* Kenarlarda yumuşak silinme — şerit ekran dışına çıkarken kesilmesin. */}
-      <div className="relative mt-8 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+      {/* Kenarlarda yumuşak silinme — şerit ekran dışına çıkarken kesilmesin.
+          `overflow-hidden` şart: maske yalnızca boyar, taşan şerit sayfaya
+          yatay kaydırma açar. */}
+      <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
         <ul className="animate-marquee flex w-max items-center gap-16 hover:[animation-play-state:paused]">
           {track.map((sponsor, index) => {
             const mono = logoModeClass(sponsor.logoMode);
