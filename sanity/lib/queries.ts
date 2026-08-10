@@ -105,10 +105,11 @@ export const VEHICLE_BY_SLUG_QUERY = defineQuery(`
 
 export const MEMBERS_QUERY = defineQuery(`
   *[_type == "member" && active == true]
-    | order(isLead desc, order asc, name asc) {
+    | order(isCaptain desc, isLead desc, order asc, name asc) {
       _id,
       name,
       department,
+      isCaptain,
       isLead,
       "role": coalesce(role[language == $locale][0].value, role[language == $defaultLocale][0].value),
       "major": coalesce(major[language == $locale][0].value, major[language == $defaultLocale][0].value),

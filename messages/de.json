@@ -170,7 +170,8 @@
     "linkedinLabel": "{name} — LinkedIn-Profil",
     "githubLabel": "{name} — GitHub-Profil",
     "emailLabel": "{name} — E-Mail schreiben",
-    "lead": "Teamleitung"
+    "lead": "Teamleitung",
+    "captain": "Teamkapitän"
   },
   "studyYears": {
     "prep": "Vorbereitungsjahr",

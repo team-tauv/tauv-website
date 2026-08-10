@@ -75,6 +75,14 @@ export const member = defineType({
       validation: (rule) => rule.email(),
     }),
     defineField({
+      name: "isCaptain",
+      title: "Takım kaptanı",
+      type: "boolean",
+      description:
+        "Takımın tamamının kaptanı. Tüm listenin en başında ve ayrı bir rozetle gösterilir.",
+      initialValue: false,
+    }),
+    defineField({
       name: "isLead",
       title: "Ekip lideri",
       type: "boolean",
@@ -113,13 +121,14 @@ export const member = defineType({
       department: "department",
       media: "image",
       active: "active",
+      isCaptain: "isCaptain",
     },
-    prepare({ title, role, department, media, active }) {
+    prepare({ title, role, department, media, active, isCaptain }) {
       const dept = DEPARTMENTS.find((d) => d.value === department)?.title ?? "—";
       const roleText = pickLocale(role as IntlArray) ?? "";
       return {
         title: active ? title : `${title} (pasif)`,
-        subtitle: [dept, roleText].filter(Boolean).join(" · "),
+        subtitle: [isCaptain ? "Takım Kaptanı" : null, dept, roleText].filter(Boolean).join(" · "),
         media,
       };
     },

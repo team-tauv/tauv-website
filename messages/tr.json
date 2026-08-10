@@ -170,7 +170,8 @@
     "linkedinLabel": "{name} — LinkedIn profili",
     "githubLabel": "{name} — GitHub profili",
     "emailLabel": "{name} — e-posta gönder",
-    "lead": "Ekip Lideri"
+    "lead": "Ekip Lideri",
+    "captain": "Takım Kaptanı"
   },
   "studyYears": {
     "prep": "Hazırlık",

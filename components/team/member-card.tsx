@@ -1,4 +1,4 @@
-import { User } from "lucide-react";
+import { Anchor, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SanityImageCropped } from "@/components/shared/sanity-image";
 import { SocialIcon } from "@/components/shared/social-icon";
@@ -14,14 +14,17 @@ export function MemberCard({ member }: { member: Member }) {
 
   // Bilinmeyen bir değer t()'yi patlatacağı için taxonomy'ye karşı doğrulanıyor.
   const year = isStudyYear(member.studyYear) ? tYear(member.studyYear) : null;
-  const study = [member.major, year].filter(Boolean).join(" · ");
   const hasLinks = Boolean(member.linkedin || member.github || member.email);
 
   return (
     <div
       className={cn(
         "group border-border bg-surface relative flex flex-col overflow-hidden rounded-xl border transition duration-300 hover:-translate-y-1",
-        member.isLead ? "ring-primary/30 ring-1" : "hover:border-primary/50",
+        member.isCaptain
+          ? "ring-ocean/50 ring-2"
+          : member.isLead
+            ? "ring-primary/30 ring-1"
+            : "hover:border-primary/50",
       )}
     >
       <div className="bg-background relative aspect-square overflow-hidden">
@@ -40,7 +43,14 @@ export function MemberCard({ member }: { member: Member }) {
           </div>
         )}
 
-        {member.isLead ? (
+        {/* Kaptan aynı zamanda ekip lideri olabiliyor; iki rozet çakışmasın diye
+            yalnızca üst unvan gösteriliyor. */}
+        {member.isCaptain ? (
+          <span className="bg-ocean text-ocean-foreground absolute top-3 left-3 flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold tracking-wide uppercase">
+            <Anchor className="size-3" aria-hidden />
+            {t("captain")}
+          </span>
+        ) : member.isLead ? (
           <span className="bg-primary text-primary-foreground absolute top-3 left-3 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold tracking-wide uppercase">
             {t("lead")}
           </span>
@@ -97,8 +107,11 @@ export function MemberCard({ member }: { member: Member }) {
         {member.role ? (
           <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{member.role}</p>
         ) : null}
-        {study ? (
-          <p className="text-muted-foreground/80 mt-1 text-xs leading-snug">{study}</p>
+        {member.major ? (
+          <p className="text-muted-foreground/80 mt-1 text-xs leading-snug">{member.major}</p>
+        ) : null}
+        {year ? (
+          <p className="text-muted-foreground/80 mt-0.5 text-xs leading-snug">{year}</p>
         ) : null}
       </div>
     </div>
