@@ -105,7 +105,7 @@ export const VEHICLE_BY_SLUG_QUERY = defineQuery(`
 
 export const MEMBERS_QUERY = defineQuery(`
   *[_type == "member" && active == true]
-    | order(isCaptain desc, isLead desc, order asc, name asc) {
+    | order(coalesce(isCaptain, false) desc, coalesce(isLead, false) desc, order asc, name asc) {
       _id,
       name,
       department,
