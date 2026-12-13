@@ -87,6 +87,12 @@ export default async function VehicleDetailPage(props: {
 
   // Model yüklenene kadar gösterilen kare. Ayrı poster girilmediyse kapak görseli.
   const hasSpecs = Boolean(vehicle.specs && vehicle.specs.length > 0);
+  const hasDescription = Boolean(vehicle.description && vehicle.description.length > 0);
+  const hasGallery = Boolean(vehicle.gallery && vehicle.gallery.length > 0);
+  const hasCompetitions = Boolean(vehicle.competitions && vehicle.competitions.length > 0);
+  // Açıklama ve galeri yoksa sol sütun boş kalıp yarışmalar sağda yalnız
+  // duruyordu; o durumda liste tam genişliğe yayılır.
+  const hasMainColumn = hasDescription || hasGallery;
 
   const posterSource = vehicle.modelPoster?.asset ? vehicle.modelPoster : vehicle.mainImage;
   const posterUrl = posterSource?.asset
@@ -167,45 +173,57 @@ export default async function VehicleDetailPage(props: {
         </div>
       ) : null}
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
-        <div className="min-w-0">
-          <PortableText value={vehicle.description} />
+      {hasMainColumn || hasCompetitions ? (
+        <div
+          className={
+            hasMainColumn ? "mt-16 grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16" : "mt-16"
+          }
+        >
+          {hasMainColumn ? (
+            <div className="min-w-0">
+              <PortableText value={vehicle.description} />
 
-          {vehicle.gallery && vehicle.gallery.length > 0 ? (
-            <div className="mt-14">
-              <h2 className="mb-5 text-sm font-bold tracking-wide uppercase">{t("gallery")}</h2>
-              <VehicleGallery images={vehicle.gallery} />
+              {hasGallery ? (
+                <div className={hasDescription ? "mt-14" : undefined}>
+                  <h2 className="mb-5 text-sm font-bold tracking-wide uppercase">{t("gallery")}</h2>
+                  <VehicleGallery images={vehicle.gallery} />
+                </div>
+              ) : null}
             </div>
           ) : null}
+
+          {/* Yarışma listesi yan sütunda sabit kalır; uzun açıklamada kaybolmasın. */}
+          <aside className={hasMainColumn ? "lg:sticky lg:top-24 lg:self-start" : undefined}>
+            {vehicle.competitions && vehicle.competitions.length > 0 ? (
+              <div>
+                <h2 className="mb-4 text-sm font-bold tracking-wide uppercase">
+                  {t("competitions")}
+                </h2>
+                <ul
+                  className={
+                    hasMainColumn ? "space-y-3" : "grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                  }
+                >
+                  {vehicle.competitions.map((competition) => (
+                    <li
+                      key={competition._id}
+                      className="border-border bg-surface flex items-start gap-3 rounded-lg border p-3"
+                    >
+                      <Trophy className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold">{competition.name}</p>
+                        <p className="text-muted-foreground text-xs">
+                          {[competition.year, competition.result].filter(Boolean).join(" · ")}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </aside>
         </div>
-
-        {/* Yarışma listesi yan sütunda sabit kalır; uzun açıklamada kaybolmasın. */}
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          {vehicle.competitions && vehicle.competitions.length > 0 ? (
-            <div>
-              <h2 className="mb-4 text-sm font-bold tracking-wide uppercase">
-                {t("competitions")}
-              </h2>
-              <ul className="space-y-3">
-                {vehicle.competitions.map((competition) => (
-                  <li
-                    key={competition._id}
-                    className="border-border bg-surface flex items-start gap-3 rounded-lg border p-3"
-                  >
-                    <Trophy className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold">{competition.name}</p>
-                      <p className="text-muted-foreground text-xs">
-                        {[competition.year, competition.result].filter(Boolean).join(" · ")}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </aside>
-      </div>
+      ) : null}
 
       {/* 3B model ana görselle aynı genişlikte dursun diye gridin dışında. */}
       {/* Kendi GLB'miz varsa o kazanır; renderUrl yalnızca yedek (Sketchfab vb.). */}
