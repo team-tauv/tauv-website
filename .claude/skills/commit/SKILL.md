@@ -34,6 +34,6 @@ Create a git commit for the current changes using the repository's configured gi
 - If a multi-line message is needed, write it to a temp file and use `git commit -F <file>` (PowerShell here-strings parse unreliably).
 - After committing, report the short commit hash and branch.
 
-## Branch safety
+## Branch
 
-- If on the default branch (`main`/`master`) and the user has not said to commit there, create/switch to a working branch first, then commit.
+- Commit on the current branch, including `main`/`master`. Do not create or switch to a new branch unless the user asks for one.
