@@ -1,35 +1,16 @@
+import { assertStringArray, generateJson } from "./gemini";
 import { localeNames, type Locale } from "./locales";
 
 /**
- * Sunucu tarafı çeviri motoru. Yalnızca `app/api/translate/route.ts` çağırır —
- * API anahtarı tarayıcıya sızmasın diye burası hiçbir yerden import edilmemeli.
- *
- * Sağlayıcı Google AI Studio (Gemini): anahtar ücretsiz alınıyor, kredi kartı
- * istemiyor ve bu sitenin hacmi ücretsiz kotanın çok altında kalıyor. Başka bir
- * sağlayıcıya geçmek istenirse değişecek tek yer `requestTranslations`.
+ * Sunucu tarafı çeviri. Yalnızca `app/api/translate/route.ts` çağırır —
+ * Gemini anahtarı tarayıcıya sızmasın diye burası hiçbir istemci kodundan
+ * import edilmemeli. Model çağrısı `lib/gemini.ts`'te.
  */
-
-/**
- * Sürüm numarası yerine `-latest` takma adı: Google eski sürümleri yeni
- * anahtarlara kapatıyor (gemini-2.5-flash bu yüzden 404 vermeye başladı) ve
- * takma ad her zaman güncel flash modeline işaret ediyor.
- */
-const MODEL = process.env.GEMINI_MODEL ?? "gemini-flash-latest";
 
 /** Tek istekte gönderilen metin sayısı. Uzun dokümanlar parçalara bölünür. */
 const BATCH_SIZE = 60;
 
 export const MAX_CHARS = 40_000;
-
-export class TranslationError extends Error {
-  constructor(
-    message: string,
-    readonly status: number,
-  ) {
-    super(message);
-    this.name = "TranslationError";
-  }
-}
 
 /**
  * Modelin dokümanın bağlamını bilmesi çeviri kalitesini belirgin biçimde
@@ -59,67 +40,11 @@ function buildPrompt(texts: string[], target: Locale): string {
 }
 
 async function requestTranslations(texts: string[], target: Locale): Promise<string[]> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new TranslationError("GEMINI_API_KEY tanımlı değil.", 503);
-  }
-
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-    {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: buildPrompt(texts, target) }] }],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: "application/json",
-          responseSchema: { type: "ARRAY", items: { type: "STRING" } },
-          // Çeviri akıl yürütme gerektirmiyor; en düşük düzey hem hızlı hem
-          // kotaya nazik. Gemini 3 sonrasında `thinkingBudget` yerine
-          // `thinkingLevel` bekleniyor — eskisi 400 döndürüyor.
-          thinkingConfig: { thinkingLevel: "minimal" },
-        },
-      }),
-    },
-  );
-
-  if (!response.ok) {
-    const detail = await response.text().catch(() => "");
-    throw new TranslationError(
-      `Çeviri servisi ${response.status} döndürdü.${detail ? ` ${detail.slice(0, 300)}` : ""}`,
-      response.status === 429 ? 429 : 502,
-    );
-  }
-
-  const payload = (await response.json()) as {
-    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-  };
-
-  const raw = payload.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!raw) throw new TranslationError("Çeviri servisi boş yanıt döndürdü.", 502);
-
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    throw new TranslationError("Çeviri servisi geçersiz JSON döndürdü.", 502);
-  }
-
-  if (!Array.isArray(parsed) || parsed.some((item) => typeof item !== "string")) {
-    throw new TranslationError("Çeviri servisi beklenen biçimde yanıt vermedi.", 502);
-  }
-
-  // Uzunluk tutmazsa hizalama kayar ve çeviriler yanlış alanlara yazılır;
-  // eksik çeviriyle devam etmektense hata vermek daha güvenli.
-  if (parsed.length !== texts.length) {
-    throw new TranslationError(
-      `Çeviri sayısı uyuşmadı: ${texts.length} metin gönderildi, ${parsed.length} yanıt geldi.`,
-      502,
-    );
-  }
-
-  return parsed as string[];
+  const result = await generateJson<unknown>({
+    parts: [{ text: buildPrompt(texts, target) }],
+    schema: { type: "array", items: { type: "string" } },
+  });
+  return assertStringArray(result, texts.length);
 }
 
 /** Metinleri sırayı koruyarak hedef dile çevirir. */

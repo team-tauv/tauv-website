@@ -12,16 +12,16 @@ import { defaultLocale, type Locale } from "../../lib/locales";
 /** `internationalizedArrayStringValue`, `...TextValue`, `...BlockContentValue` */
 const ITEM_TYPE_PATTERN = /^internationalizedArray(.+)Value$/;
 
-type Keyed = { _key: string; [key: string]: unknown };
+export type Keyed = { _key: string; [key: string]: unknown };
 
-type IntlItem = Keyed & {
+export type IntlItem = Keyed & {
   _type: string;
   language?: string;
   value?: unknown;
 };
 
 type Span = { _type?: string; text?: string; [key: string]: unknown };
-type Block = { _type?: string; children?: Span[]; [key: string]: unknown };
+export type Block = { _type?: string; children?: Span[]; [key: string]: unknown };
 
 export type TranslationJob = {
   /** Patch yolu, dizinin kendisi: `title` veya `specs[_key=="ab12"].label` */
@@ -37,16 +37,16 @@ export type TranslationJob = {
   texts: string[];
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isKeyed(value: unknown): value is Keyed {
+export function isKeyed(value: unknown): value is Keyed {
   return isRecord(value) && typeof value._key === "string";
 }
 
 /** Dizi, eklentinin ürettiği çeviri dizisi mi? Öğelerin `_type`ine bakılır. */
-function isIntlArray(value: unknown[]): value is IntlItem[] {
+export function isIntlArray(value: unknown[]): value is IntlItem[] {
   return (
     value.length > 0 &&
     value.every(
@@ -60,11 +60,11 @@ function isIntlArray(value: unknown[]): value is IntlItem[] {
  * Eklentinin v5 veri biçiminde dil ayrı bir `language` alanında tutulur; eski
  * dokümanlarda `_key` dilin kendisi olabiliyor. İkisini de kabul ediyoruz.
  */
-function languageOf(item: IntlItem): string | undefined {
+export function languageOf(item: IntlItem): string | undefined {
   return typeof item.language === "string" ? item.language : item._key;
 }
 
-function isEmptyValue(value: unknown): boolean {
+export function isEmptyValue(value: unknown): boolean {
   if (value === null || value === undefined) return true;
   if (typeof value === "string") return value.trim() === "";
   if (Array.isArray(value)) return value.length === 0;
@@ -81,7 +81,7 @@ function isEmptyValue(value: unknown): boolean {
  * `_key` alanları korunur: anahtarlar yalnızca kendi dizileri içinde tekil
  * olmak zorunda, ve `markDefs` bağlantıları bu anahtarlara dayanıyor.
  */
-function mapBlockStrings(blocks: Block[], replace: (text: string) => string): Block[] {
+export function mapBlockStrings(blocks: Block[], replace: (text: string) => string): Block[] {
   return blocks.map((block) => {
     if (block._type === "block" && Array.isArray(block.children)) {
       return {
@@ -108,7 +108,7 @@ function mapBlockStrings(blocks: Block[], replace: (text: string) => string): Bl
   });
 }
 
-function collectBlockTexts(blocks: Block[]): string[] {
+export function collectBlockTexts(blocks: Block[]): string[] {
   const texts: string[] = [];
   mapBlockStrings(blocks, (text) => {
     texts.push(text);
@@ -117,7 +117,7 @@ function collectBlockTexts(blocks: Block[]): string[] {
   return texts;
 }
 
-function fillBlockTexts(blocks: Block[], translations: string[]): Block[] {
+export function fillBlockTexts(blocks: Block[], translations: string[]): Block[] {
   let index = 0;
   return mapBlockStrings(blocks, () => translations[index++] ?? "");
 }
