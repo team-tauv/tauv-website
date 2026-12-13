@@ -1,8 +1,9 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Ship } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/shared/fade-in";
+import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { SanityImageCropped } from "@/components/shared/sanity-image";
 import { formatSpecValue } from "@/lib/utils";
 import type { FEATURED_VEHICLE_QUERY_RESULT } from "@/types/sanity.types";
@@ -18,14 +19,18 @@ export function FeaturedVehicle({ vehicle }: { vehicle: FEATURED_VEHICLE_QUERY_R
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeIn className="border-border bg-surface grid overflow-hidden rounded-2xl border lg:grid-cols-2">
           <div className="bg-background relative aspect-4/3 lg:aspect-auto">
-            <SanityImageCropped
-              image={vehicle.mainImage}
-              alt={vehicle.mainImage?.alt || vehicle.title || ""}
-              width={1200}
-              height={900}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="size-full"
-            />
+            {vehicle.mainImage?.asset ? (
+              <SanityImageCropped
+                image={vehicle.mainImage}
+                alt={vehicle.mainImage.alt || vehicle.title || ""}
+                width={1200}
+                height={900}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="size-full"
+              />
+            ) : (
+              <ImagePlaceholder icon={Ship} />
+            )}
           </div>
 
           <div className="flex flex-col justify-center gap-6 p-8 lg:p-12">

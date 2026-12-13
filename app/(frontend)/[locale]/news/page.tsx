@@ -3,9 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { defaultLocale } from "@/lib/locales";
 import { FETCH_OPTIONS, sanityFetch } from "@/sanity/lib/live";
 import { NEWS_QUERY } from "@/sanity/lib/queries";
-import { FadeIn } from "@/components/shared/fade-in";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { NewsCard } from "@/components/news/news-card";
+import { NewsGrid } from "@/components/news/news-grid";
 
 export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
@@ -35,13 +34,7 @@ export default async function NewsPage(props: { params: Promise<{ locale: string
           {t("empty")}
         </p>
       ) : (
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, index) => (
-            <FadeIn key={item._id} as="li" index={index}>
-              <NewsCard item={item} />
-            </FadeIn>
-          ))}
-        </ul>
+        <NewsGrid items={items} className="mt-12" />
       )}
     </div>
   );

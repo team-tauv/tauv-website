@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { cn } from "@/lib/utils";
 import { defaultLocale } from "@/lib/locales";
 import { FETCH_OPTIONS, sanityFetch } from "@/sanity/lib/live";
 import { MEMBERS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
@@ -57,7 +58,8 @@ export default async function AboutPage(props: { params: Promise<{ locale: strin
       ) : null}
 
       {data?.mission || data?.vision ? (
-        <div className="mt-20 grid gap-8 md:grid-cols-2">
+        // İkisinden biri boşsa tek kart yarım genişlikte kalıp yanını boş bırakmasın.
+        <div className={cn("mt-20 grid gap-8", data?.mission && data?.vision && "md:grid-cols-2")}>
           {data?.mission ? (
             <FadeIn className="border-border bg-surface rounded-2xl border p-8">
               <h2 className="eyebrow">{t("mission")}</h2>

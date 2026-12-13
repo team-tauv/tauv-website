@@ -1,6 +1,7 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Ship } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { SanityImageCropped } from "@/components/shared/sanity-image";
 import { formatSpecValue } from "@/lib/utils";
 import type { VEHICLES_QUERY_RESULT } from "@/types/sanity.types";
@@ -17,14 +18,18 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
       className="group border-border bg-surface hover:border-primary/50 hover:shadow-glow relative flex flex-col overflow-hidden rounded-xl border transition duration-300 hover:-translate-y-1"
     >
       <div className="bg-background relative aspect-4/3 overflow-hidden">
-        <SanityImageCropped
-          image={vehicle.mainImage}
-          alt={vehicle.mainImage?.alt || vehicle.title || ""}
-          width={800}
-          height={600}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="size-full transition-transform duration-500 group-hover:scale-105"
-        />
+        {vehicle.mainImage?.asset ? (
+          <SanityImageCropped
+            image={vehicle.mainImage}
+            alt={vehicle.mainImage.alt || vehicle.title || ""}
+            width={800}
+            height={600}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="size-full transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <ImagePlaceholder icon={Ship} />
+        )}
         <span className="bg-background/80 text-foreground absolute top-3 left-3 rounded-md px-2.5 py-1 font-mono text-xs font-bold backdrop-blur-sm">
           {vehicle.type}
         </span>

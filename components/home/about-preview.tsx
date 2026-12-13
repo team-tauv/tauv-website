@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/shared/fade-in";
 import { SanityImageCropped } from "@/components/shared/sanity-image";
@@ -26,8 +27,15 @@ export function AboutPreview({ intro, photo }: AboutPreviewProps) {
 
   return (
     <section className="py-16 sm:py-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
-        <FadeIn>
+      {/* Fotoğraf yoksa iki sütun sağ yarıyı boş bırakıyordu — metin tek
+          sütunda, okunur genişlikte kalır. */}
+      <div
+        className={cn(
+          "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8",
+          photo?.asset && "grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16",
+        )}
+      >
+        <FadeIn className={photo?.asset ? undefined : "max-w-3xl"}>
           <p className="eyebrow">{tAbout("eyebrow")}</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{t("aboutTitle")}</h2>
           <p className="text-muted-foreground mt-6 text-lg leading-relaxed">

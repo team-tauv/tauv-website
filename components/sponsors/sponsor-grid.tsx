@@ -10,14 +10,31 @@ type Sponsors = SPONSORS_QUERY_RESULT;
 /**
  * Katman yükseldikçe logo büyür ve satır başına daha az sponsor düşer —
  * hiyerarşi yazıyla değil, yerleşimle anlatılıyor.
+ *
+ * Izgara değil ortalanmış flex: katmanda sütundan az sponsor olunca (ör. 4
+ * sütunda 2 Gümüş) logolar sola yığılıp satırın yarısı boş kalıyordu. Kart
+ * genişliği sütun sayısından hesaplanıyor (gap-4 = 1rem), böylece hiyerarşi
+ * aynı kalıyor, eksik satır ortalanıyor.
  */
-const TIER_LAYOUT: Record<string, { grid: string; logo: string }> = {
-  main: { grid: "grid-cols-1 sm:grid-cols-2", logo: "h-20 sm:h-24" },
-  platinum: { grid: "grid-cols-2 sm:grid-cols-3", logo: "h-18 sm:h-20" },
-  gold: { grid: "grid-cols-2 sm:grid-cols-3", logo: "h-16" },
-  silver: { grid: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4", logo: "h-12" },
-  bronze: { grid: "grid-cols-3 sm:grid-cols-4 lg:grid-cols-5", logo: "h-10" },
-  supplier: { grid: "grid-cols-3 sm:grid-cols-5 lg:grid-cols-6", logo: "h-9" },
+const TIER_LAYOUT: Record<string, { item: string; logo: string }> = {
+  main: { item: "w-full sm:w-[calc((100%_-_1rem)/2)]", logo: "h-20 sm:h-24" },
+  platinum: {
+    item: "w-[calc((100%_-_1rem)/2)] sm:w-[calc((100%_-_2rem)/3)]",
+    logo: "h-18 sm:h-20",
+  },
+  gold: { item: "w-[calc((100%_-_1rem)/2)] sm:w-[calc((100%_-_2rem)/3)]", logo: "h-16" },
+  silver: {
+    item: "w-[calc((100%_-_1rem)/2)] sm:w-[calc((100%_-_2rem)/3)] lg:w-[calc((100%_-_3rem)/4)]",
+    logo: "h-12",
+  },
+  bronze: {
+    item: "w-[calc((100%_-_2rem)/3)] sm:w-[calc((100%_-_3rem)/4)] lg:w-[calc((100%_-_4rem)/5)]",
+    logo: "h-10",
+  },
+  supplier: {
+    item: "w-[calc((100%_-_2rem)/3)] sm:w-[calc((100%_-_4rem)/5)] lg:w-[calc((100%_-_5rem)/6)]",
+    logo: "h-9",
+  },
 };
 
 export function SponsorGrid({ sponsors }: { sponsors: Sponsors }) {
@@ -47,7 +64,7 @@ export function SponsorGrid({ sponsors }: { sponsors: Sponsors }) {
               <span className="rule-glow h-px flex-1" aria-hidden />
             </div>
 
-            <ul className={cn("mt-6 grid gap-4", layout.grid)}>
+            <ul className="mt-6 flex flex-wrap justify-center gap-4">
               {group.map((sponsor, index) => {
                 const logo = (
                   <SanityImage
@@ -64,7 +81,7 @@ export function SponsorGrid({ sponsors }: { sponsors: Sponsors }) {
                 );
 
                 return (
-                  <FadeIn key={sponsor._id} as="li" index={index}>
+                  <FadeIn key={sponsor._id} as="li" index={index} className={layout.item}>
                     {sponsor.website ? (
                       <a
                         href={sponsor.website}

@@ -1,9 +1,8 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { FadeIn } from "@/components/shared/fade-in";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { NewsCard } from "@/components/news/news-card";
+import { NewsGrid } from "@/components/news/news-grid";
 import type { LATEST_NEWS_QUERY_RESULT } from "@/types/sanity.types";
 
 export function LatestNews({ items }: { items: LATEST_NEWS_QUERY_RESULT }) {
@@ -29,13 +28,7 @@ export function LatestNews({ items }: { items: LATEST_NEWS_QUERY_RESULT }) {
             {t("newsEmpty")}
           </p>
         ) : (
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item, index) => (
-              <FadeIn key={item._id} as="li" index={index}>
-                <NewsCard item={item} />
-              </FadeIn>
-            ))}
-          </ul>
+          <NewsGrid items={items} className="mt-10" />
         )}
       </div>
     </section>
