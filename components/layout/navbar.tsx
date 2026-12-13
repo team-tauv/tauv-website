@@ -20,6 +20,10 @@ export function Navbar({ vehicles }: { vehicles: NavVehicle[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Ana sayfa bağlantısına basınca amblem bir tur döner. Dönerken gelen yeni
+  // tıklamalar turu baştan başlatmıyor; animasyon bitince sınıf kalkıyor ki
+  // bir sonraki tıklamada yeniden tetiklenebilsin.
+  const [logoSpinning, setLogoSpinning] = useState(false);
 
   // Sayfa başındayken saydam, kaydırıldığında bulanık zemin.
   useEffect(() => {
@@ -64,8 +68,10 @@ export function Navbar({ vehicles }: { vehicles: NavVehicle[] }) {
           href="/"
           className="rounded-lg transition hover:opacity-80 active:scale-95 active:duration-75"
           aria-label={t("home")}
+          onClick={() => setLogoSpinning(true)}
+          onAnimationEnd={() => setLogoSpinning(false)}
         >
-          <Logo size={38} priority />
+          <Logo size={38} priority markClassName={logoSpinning ? "animate-spin-once" : undefined} />
         </Link>
 
         <DesktopNav vehicles={vehicles} />

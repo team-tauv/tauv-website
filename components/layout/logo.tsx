@@ -35,9 +35,17 @@ type LogoProps = {
   markOnly?: boolean;
   priority?: boolean;
   className?: string;
+  /** Yalnızca amblem görseline eklenen sınıflar (ör. animasyon). */
+  markClassName?: string;
 };
 
-export function Logo({ size = 36, markOnly = false, priority = false, className }: LogoProps) {
+export function Logo({
+  size = 36,
+  markOnly = false,
+  priority = false,
+  className,
+  markClassName,
+}: LogoProps) {
   // Önce istenen görünür yükseklik, sonra boşluğu telafi eden gerçek yükseklik.
   const wordmarkHeight = Math.round((size * WORDMARK_TO_MARK) / WORDMARK_INK_RATIO);
 
@@ -52,7 +60,7 @@ export function Logo({ size = 36, markOnly = false, priority = false, className 
         // Amblem ve kelime işareti birlikte tek bir adı okutur; ikisini de
         // seslendirmek "TAUV TAUV" ederdi. Bu yüzden amblem dekoratif.
         aria-hidden
-        className="shrink-0"
+        className={cn("shrink-0", markClassName)}
       />
       {markOnly ? (
         <span className="sr-only">TAUV</span>
