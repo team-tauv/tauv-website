@@ -94,6 +94,35 @@ yapılmaz — metni gözden geçirip kendin yayınlarsın.
   (uç nokta) → `lib/translate.ts` (sağlayıcı). Sağlayıcı değişecekse tek
   dokunulacak yer sonuncusu.
 
+## İçerik güncellemeleri
+
+Sayfalar statik üretilir ve Sanity verisi süresiz önbelleğe alınır. Studio'da
+yayınlanan değişikliğin siteye yansıması için önbelleğin temizlenmesi gerekir;
+bunu iki yol yapar:
+
+- **`<SanityLive />`** (`sanity/lib/live.ts`): siteyi o anda açık tutan bir
+  ziyaretçinin tarayıcısı Sanity'den olay alıp önbelleği temizler. Yayın anında
+  siteyi kimse açık tutmuyorsa hiçbir şey olmaz — tek başına yeterli değil.
+- **Webhook** (`app/api/revalidate`): her yayında Sanity sunucudan bu uç noktayı
+  çağırır, tüm Sanity verisinin önbelleği düşer, bir sonraki ziyaretçi güncel
+  içeriği görür.
+
+Webhook kurulumu (bir kez):
+
+1. Bir anahtar üret: `openssl rand -hex 32`
+2. Vercel → proje → Settings → Environment Variables: `SANITY_REVALIDATE_SECRET`
+   olarak ekle (Production), ardından yeniden deploy et.
+3. [sanity.io/manage](https://www.sanity.io/manage) → proje → API → Webhooks →
+   **Create webhook**:
+   - URL: `https://<site>/api/revalidate`
+   - Dataset: `production`
+   - Trigger on: Create, Update, Delete
+   - Filter: boş (tüm belgeler)
+   - Projection: `{_type}`
+   - HTTP method: `POST`
+   - Secret: 1. adımdaki anahtar
+   - "Trigger webhook when drafts are modified" kapalı kalsın.
+
 ## 3B araç modeli
 
 Araç detay sayfasında modelin döndürülüp incelenebildiği bölüm. Sürükle-döndür,
