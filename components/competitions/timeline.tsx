@@ -93,7 +93,7 @@ export function Timeline({ competitions }: { competitions: Competitions }) {
               width={1200}
               height={600}
               sizes="(max-width: 1024px) 100vw, 800px"
-              className="border-border mt-5 w-full rounded-xl border"
+              className="border-border mt-5 w-full max-w-3xl rounded-xl border"
             />
           ) : null}
 

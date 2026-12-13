@@ -71,7 +71,7 @@ export function VehicleGallery({ images }: { images: Gallery }) {
               type="button"
               onClick={() => emblaApi?.scrollPrev()}
               aria-label={t("prevImage")}
-              className="border-border text-muted-foreground hover:border-primary hover:text-primary flex size-9 items-center justify-center rounded-lg border transition active:scale-90 active:duration-75"
+              className="border-border text-muted-foreground hover:border-primary hover:text-primary flex size-11 items-center justify-center rounded-lg border transition active:scale-90 active:duration-75"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -79,13 +79,13 @@ export function VehicleGallery({ images }: { images: Gallery }) {
               type="button"
               onClick={() => emblaApi?.scrollNext()}
               aria-label={t("nextImage")}
-              className="border-border text-muted-foreground hover:border-primary hover:text-primary flex size-9 items-center justify-center rounded-lg border transition active:scale-90 active:duration-75"
+              className="border-border text-muted-foreground hover:border-primary hover:text-primary flex size-11 items-center justify-center rounded-lg border transition active:scale-90 active:duration-75"
             >
               <ChevronRight className="size-4" />
             </button>
           </div>
 
-          <div className="flex gap-1.5">
+          <div className="flex">
             {images.map((image, index) => (
               <button
                 key={image.asset?._id ?? index}
@@ -93,11 +93,18 @@ export function VehicleGallery({ images }: { images: Gallery }) {
                 onClick={() => emblaApi?.scrollTo(index)}
                 aria-label={t("goToImage", { number: index + 1 })}
                 aria-current={index === selected ? "true" : undefined}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-400",
-                  index === selected ? "bg-primary w-6" : "bg-border hover:bg-input w-1.5",
-                )}
-              />
+                // Nokta 6px ama dokunma alanı en az 24px: görünüm içteki
+                // span'de, düğmenin kendisi görünmez bir dolgu.
+                className="group flex h-6 min-w-6 items-center justify-center px-[3px]"
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-400",
+                    index === selected ? "bg-primary w-6" : "bg-border group-hover:bg-input w-1.5",
+                  )}
+                />
+              </button>
             ))}
           </div>
         </div>

@@ -100,7 +100,7 @@ export default async function VehicleDetailPage(props: {
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <Link
         href="/vehicles"
-        className="text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 text-sm transition-colors"
+        className="text-muted-foreground hover:text-primary -my-3 inline-flex min-h-11 items-center gap-1.5 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" />
         {t("backToList")}
@@ -140,14 +140,16 @@ export default async function VehicleDetailPage(props: {
             className="border-border w-full rounded-xl border"
           />
 
-          {/* Kartlar görselin üzerinde; dar ekranda sığmaz, orada görselin altına iner. */}
+          {/* Kartlar görselin üzerinde yalnızca lg ve üstünde (tek satır, 4 kolon).
+              Tablet genişliğinde 3 kolona dizilip fotoğrafın %75'ini örtüyordu;
+              6+ özellikte görselin üstünden taşıp başlığa biniyordu. */}
           {hasSpecs ? (
             <>
               <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 rounded-b-xl bg-linear-to-t from-black/85 via-black/50 to-transparent sm:block"
+                className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 rounded-b-xl bg-linear-to-t from-black/85 via-black/50 to-transparent lg:block"
                 aria-hidden
               />
-              <div className="absolute inset-x-0 bottom-0 hidden p-4 sm:block sm:p-6">
+              <div className="absolute inset-x-0 bottom-0 hidden p-6 lg:block">
                 <h2 className="mb-3 text-xs font-bold tracking-wide text-white/70 uppercase">
                   {t("specs")}
                 </h2>
@@ -159,7 +161,7 @@ export default async function VehicleDetailPage(props: {
       ) : null}
 
       {hasSpecs ? (
-        <div className={vehicle.mainImage?.asset ? "mt-8 sm:hidden" : "mt-10"}>
+        <div className={vehicle.mainImage?.asset ? "mt-8 lg:hidden" : "mt-10"}>
           <h2 className="mb-3 text-sm font-bold tracking-wide uppercase">{t("specs")}</h2>
           <SpecCards specs={vehicle.specs} />
         </div>

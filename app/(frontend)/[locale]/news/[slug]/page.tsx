@@ -93,7 +93,7 @@ export default async function NewsDetailPage(props: {
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <Link
         href="/news"
-        className="text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 text-sm transition-colors"
+        className="text-muted-foreground hover:text-primary -my-3 inline-flex min-h-11 items-center gap-1.5 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" />
         {t("backToList")}

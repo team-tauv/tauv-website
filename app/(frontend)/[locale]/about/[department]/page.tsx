@@ -58,7 +58,7 @@ export default async function DepartmentPage(props: {
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <Link
         href="/about"
-        className="text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 text-sm transition-colors"
+        className="text-muted-foreground hover:text-primary -my-3 inline-flex min-h-11 items-center gap-1.5 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" />
         {tTeam("backToTeam")}
@@ -92,7 +92,7 @@ export default async function DepartmentPage(props: {
             <li key={value}>
               <Link
                 href={{ pathname: "/about/[department]", params: { department: value } }}
-                className="border-border text-muted-foreground hover:border-primary hover:text-primary rounded-lg border px-4 py-2 text-sm transition-colors"
+                className="border-border text-muted-foreground hover:border-primary hover:text-primary inline-flex min-h-11 items-center rounded-lg border px-4 text-sm transition-colors"
               >
                 {t(value)}
               </Link>

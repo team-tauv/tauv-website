@@ -38,7 +38,7 @@ export function Footer({ socials, contactEmail }: FooterProps) {
                 href={UNIVERSITY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground hover:text-primary inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+                className="text-foreground hover:text-primary inline-flex min-h-11 items-center gap-1.5 text-sm font-medium transition-colors sm:min-h-0"
               >
                 {t("university")}
                 <ExternalLink className="size-3.5" aria-hidden />
@@ -49,7 +49,7 @@ export function Footer({ socials, contactEmail }: FooterProps) {
               {contactEmail ? (
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="text-primary inline-block text-sm hover:underline"
+                  className="text-primary inline-flex min-h-11 items-center text-sm break-all hover:underline sm:min-h-0"
                 >
                   {contactEmail}
                 </a>
@@ -59,12 +59,14 @@ export function Footer({ socials, contactEmail }: FooterProps) {
 
           <div>
             <h2 className="text-sm font-bold tracking-wide uppercase">{t("quickLinks")}</h2>
-            <ul className="mt-4 space-y-2.5">
+            {/* Dokunmatikte her satır 44px hedef, satır arası boşluk bu yükseklikten
+                geliyor; işaretçili geniş ekranda eski sıkı liste. */}
+            <ul className="mt-2 sm:mt-4 sm:space-y-2.5">
               {FOOTER_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-muted-foreground hover:text-primary text-sm transition-colors"
+                    className="text-muted-foreground hover:text-primary inline-flex min-h-11 items-center text-sm transition-colors sm:min-h-0"
                   >
                     {tNav(item.label)}
                   </Link>
@@ -85,14 +87,14 @@ export function Footer({ socials, contactEmail }: FooterProps) {
                   ile bırakıldığında satır araları gözle görülür biçimde
                   eşitsizleşiyordu. Sabit yükseklik + `gap` bunu tamamen
                   içeriğe bağımlı olmaktan çıkarıyor. */}
-              <ul className="mt-4 flex flex-col gap-3">
+              <ul className="mt-2 flex flex-col sm:mt-4 sm:gap-3">
                 {links.map((social) => (
                   <li key={social.platform} className="flex">
                     <a
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary flex h-6 items-center gap-2.5 text-sm leading-none transition-colors"
+                      className="text-muted-foreground hover:text-primary flex h-11 items-center gap-2.5 text-sm leading-none transition-colors sm:h-6"
                     >
                       <span className="flex size-4 shrink-0 items-center justify-center">
                         <SocialIcon platform={social.platform} />
@@ -110,7 +112,10 @@ export function Footer({ socials, contactEmail }: FooterProps) {
           <p>
             © {year} TAUV. {t("rights")}
           </p>
-          <a href="#top" className="hover:text-primary transition-colors">
+          <a
+            href="#top"
+            className="hover:text-primary inline-flex min-h-11 items-center self-start transition-colors sm:min-h-0 sm:self-auto"
+          >
             {t("backToTop")} ↑
           </a>
         </div>

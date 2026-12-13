@@ -51,7 +51,11 @@ export function Achievements({ achievements }: { achievements: Achievements }) {
       </ul>
 
       <p className="mt-6 text-sm">
-        <Link href="/competitions" className="text-primary hover:underline">
+        {/* min-h-11: dokunmatikte 44px hedef; -my-3 görsel boşluğu eski hâlinde tutar. */}
+        <Link
+          href="/competitions"
+          className="text-primary -my-3 inline-flex min-h-11 items-center hover:underline"
+        >
           {t("achievementsLink")}
         </Link>
       </p>

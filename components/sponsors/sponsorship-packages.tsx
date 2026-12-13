@@ -41,7 +41,10 @@ export function SponsorshipPackages({ packages }: { packages: Packages }) {
   );
 
   return (
-    <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    // grid-cols-1 bilerek yazılı: kolon tanımı olmayan grid'de kolon en uzun
+    // kelimeye göre genişliyor ve Almanca bileşik kelimeler
+    // ("Projektpräsentationsunterlagen") dar ekranda sayfayı yana taşırıyordu.
+    <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {ordered.map((pkg, index) => {
         const benefits = toLines(pkg.benefits);
         const accent = TIER_ACCENT[pkg.tier ?? ""] ?? TIER_ACCENT.supplier!;
@@ -71,7 +74,7 @@ export function SponsorshipPackages({ packages }: { packages: Packages }) {
               {benefits.map((benefit) => (
                 <li key={benefit} className="flex gap-2.5">
                   <Check className="text-primary mt-0.5 size-4 shrink-0" aria-hidden />
-                  <span className="text-muted-foreground">{benefit}</span>
+                  <span className="text-muted-foreground min-w-0 break-words">{benefit}</span>
                 </li>
               ))}
             </ul>

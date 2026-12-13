@@ -103,7 +103,11 @@ export function Navbar({ vehicles }: { vehicles: NavVehicle[] }) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="border-border bg-background/95 overflow-hidden border-t backdrop-blur-xl lg:hidden"
+            // Menü ekrandan uzun olabiliyor (5 departman + araçlar + CTA + dil
+            // seçici). Gövde kaydırması kilitli olduğu için panel kendi içinde
+            // kaymazsa alt kısmı hiç görülemiyordu; yükseklik üst çubuğun
+            // altında kalan alanla sınırlanıyor ve taşan kısım panelde kayıyor.
+            className="border-border bg-background/95 max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain border-t backdrop-blur-xl lg:hidden"
             // Menüdeki her bağlantı ve dil düğmesi menüyü kapatır. Yalnızca
             // pathname'e bakmak yetmiyor: usePathname() şablon döndürdüğü için
             // aynı sayfaya, başka bir araca/departmana ya da başka bir dile

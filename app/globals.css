@@ -254,6 +254,22 @@
     text-wrap: pretty;
   }
 
+  /* Satıra sığmayan tek kelime kutudan taşmak yerine bölünsün. Almanca
+     bileşik kelimeler (Projektpräsentationsunterlagen) dar ekranda kartları
+     ve sayfayı yana taşırıyordu. break-word yalnızca sığmayan kelimeye
+     dokunur; normal metnin satır kırılımı değişmez. Almancada heceleyerek
+     böler, kelimenin ortasından rastgele değil. */
+  p,
+  li,
+  dd {
+    overflow-wrap: break-word;
+  }
+  :lang(de) p,
+  :lang(de) li,
+  :lang(de) dd {
+    hyphens: auto;
+  }
+
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);
