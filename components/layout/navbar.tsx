@@ -29,7 +29,8 @@ export function Navbar({ vehicles }: { vehicles: NavVehicle[] }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Rota değişince mobil menü kapansın.
+  // Rota değişince mobil menü kapansın (geri/ileri tuşları için; menü içindeki
+  // tıklamalar ayrıca aşağıda, menü kapsayıcısında kapatılıyor).
   //
   // Bu iş bilerek effect'te yapılmıyor: effect içinde setState çağırmak fazladan
   // bir render turu doğuruyor ve menü bir kare açık kalıyor. React'in "prop
@@ -94,6 +95,13 @@ export function Navbar({ vehicles }: { vehicles: NavVehicle[] }) {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="border-border bg-background/95 overflow-hidden border-t backdrop-blur-xl lg:hidden"
+            // Menüdeki her bağlantı ve dil düğmesi menüyü kapatır. Yalnızca
+            // pathname'e bakmak yetmiyor: usePathname() şablon döndürdüğü için
+            // aynı sayfaya, başka bir araca/departmana ya da başka bir dile
+            // geçişte değer değişmiyor ve menü açık kalıyordu.
+            onClick={(event) => {
+              if ((event.target as Element).closest("a, button")) setMenuOpen(false);
+            }}
           >
             <ul className="flex flex-col gap-1 px-4 py-4 sm:px-6">
               {NAV_ITEMS.map((item) => {
