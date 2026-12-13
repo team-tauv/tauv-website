@@ -28,9 +28,7 @@ export function AboutPreview({ intro, photo }: AboutPreviewProps) {
     <section className="py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
         <FadeIn>
-          <p className="text-primary font-mono text-xs font-bold tracking-[0.2em] uppercase">
-            {tAbout("eyebrow")}
-          </p>
+          <p className="eyebrow">{tAbout("eyebrow")}</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{t("aboutTitle")}</h2>
           <p className="text-muted-foreground mt-6 text-lg leading-relaxed">
             {intro ?? t("aboutFallback")}

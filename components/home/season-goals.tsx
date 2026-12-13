@@ -58,12 +58,9 @@ export function SeasonGoals({ targets }: { targets: Targets }) {
               index={index}
               className="border-border bg-background flex flex-col gap-4 rounded-2xl border p-6"
             >
-              <div className="flex items-start justify-between gap-4">
-                <Target className="text-primary size-5 shrink-0" aria-hidden />
-                <span className="text-muted-foreground/60 font-mono text-xs font-bold tracking-[0.2em]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
+              {/* Hedefler sıralı adımlar değil; 01/02/03 numarası yanlış bir
+                  sıra izlenimi veriyordu, bu yüzden yalnızca ikon kaldı. */}
+              <Target className="text-ocean-strong size-5 shrink-0" aria-hidden />
 
               <div>
                 <h3 className="text-xl font-bold tracking-tight">{target.name}</h3>

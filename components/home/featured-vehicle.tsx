@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/shared/fade-in";
 import { SanityImageCropped } from "@/components/shared/sanity-image";
+import { formatSpecValue } from "@/lib/utils";
 import type { FEATURED_VEHICLE_QUERY_RESULT } from "@/types/sanity.types";
 
 export function FeaturedVehicle({ vehicle }: { vehicle: FEATURED_VEHICLE_QUERY_RESULT }) {
@@ -29,9 +30,7 @@ export function FeaturedVehicle({ vehicle }: { vehicle: FEATURED_VEHICLE_QUERY_R
 
           <div className="flex flex-col justify-center gap-6 p-8 lg:p-12">
             <div>
-              <p className="text-primary font-mono text-xs font-bold tracking-[0.2em] uppercase">
-                {t("featuredEyebrow")}
-              </p>
+              <p className="eyebrow">{t("featuredEyebrow")}</p>
               <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{vehicle.title}</h2>
                 <span className="text-muted-foreground font-mono text-sm">
@@ -50,7 +49,9 @@ export function FeaturedVehicle({ vehicle }: { vehicle: FEATURED_VEHICLE_QUERY_R
                     <dt className="text-muted-foreground text-xs tracking-wide uppercase">
                       {spec.label}
                     </dt>
-                    <dd className="tabular mt-1 text-lg font-bold">{spec.value}</dd>
+                    <dd className="tabular mt-1 text-lg font-bold">
+                      {formatSpecValue(spec.value)}
+                    </dd>
                   </div>
                 ))}
               </dl>

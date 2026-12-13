@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { Languages } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { locales } from "@/lib/locales";
+import { localeNames, locales } from "@/lib/locales";
 import { cn } from "@/lib/utils";
 
 /**
@@ -55,8 +55,13 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             onClick={() => switchTo(locale)}
             disabled={isPending}
             aria-current={isActive ? "true" : undefined}
+            // Görünen etiket kısaltma ("TR"); ekran okuyucu dilin kendi adını
+            // o dilin telaffuzuyla okusun diye lang de veriliyor.
+            aria-label={localeNames[locale]}
+            lang={locale}
             className={cn(
-              "rounded-md px-2.5 py-1 font-mono text-xs font-bold uppercase transition active:scale-90 active:duration-75",
+              // Dokunmatikte 44px hedef; işaretçili büyük ekranda 32px yeterli.
+              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2.5 text-xs font-bold uppercase transition active:scale-90 active:duration-75 sm:min-h-8 sm:min-w-9",
               isActive
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground hover:bg-accent",

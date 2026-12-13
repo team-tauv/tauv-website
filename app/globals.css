@@ -279,6 +279,20 @@
   }
 }
 
+/* Bölüm başlığı üstündeki küçük etiket.
+   Bilerek turkuaz (--primary) değil: turkuaz yalnızca tıklanabilir öğeler ve
+   aktif durum için ayrıldı, tıklanamayan metin onu taşırsa ziyaretçi neyin
+   bağlantı olduğunu renkten çıkaramaz. Okyanus mavisi zeminde 8:1.
+   Mono değil: mono yalnızca sayısal/teknik veriye (spec, yıl) ayrıldı. */
+@utility eyebrow {
+  color: var(--ocean-strong);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 @layer utilities {
   /* Derin deniz zemini: iki noktasal ışık kaynağı, sayfa üstünde ışık sızıntısı */
   .bg-abyss {

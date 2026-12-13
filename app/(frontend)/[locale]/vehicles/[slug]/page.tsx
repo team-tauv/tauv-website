@@ -108,7 +108,7 @@ export default async function VehicleDetailPage(props: {
 
       <header className="mt-8">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="border-primary/40 text-primary rounded-md border px-2.5 py-1 font-mono text-xs font-bold">
+          <span className="border-input text-foreground rounded-md border px-2.5 py-1 font-mono text-xs font-bold">
             {vehicle.type}
           </span>
           <span className="text-muted-foreground font-mono text-sm">{vehicle.year}</span>

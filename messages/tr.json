@@ -14,9 +14,8 @@
   "hero": {
     "titleFallback": "Türk-Alman Üniversitesi İnsansız Su Altı Sistemleri Takımı",
     "taglineFallback": "Derinlikte gelecek, gelecekte derinlik.",
-    "ctaVehicles": "Araçlarımızı İnceleyin",
-    "ctaSponsor": "Sponsor Olun",
-    "scrollHint": "Aşağı kaydırın"
+    "ctaVehicles": "Araçlarımızı inceleyin",
+    "ctaSponsor": "Sponsor olun"
   },
   "home": {
     "aboutTitle": "Su altında öğrenen bir öğrenci takımı",
@@ -37,7 +36,9 @@
     "newsEyebrow": "Blog",
     "newsTitle": "Son Yazılar",
     "newsAll": "Tüm yazılar",
-    "newsEmpty": "Henüz yayımlanmış bir yazı yok."
+    "newsEmpty": "Henüz yayımlanmış bir yazı yok.",
+    "marqueePause": "Şeridi durdur",
+    "marqueePlay": "Şeridi oynat"
   },
   "news": {
     "eyebrow": "Günlük",
@@ -59,7 +60,7 @@
     "title": "Takım Üyelerimiz",
     "description": "Mekanikten organizasyona uzanan ekiplerimiz ve bize yol gösteren mentörlerimiz.",
     "all": "Tümü",
-    "allDepartments": "Tüm Ekip",
+    "allDepartments": "Tüm ekip",
     "backToTeam": "Takıma dön",
     "departmentDescription": "{department} ekibinde çalışan takım üyelerimiz.",
     "departmentEmpty": "Bu departmanda henüz kayıtlı üye yok.",
@@ -115,7 +116,7 @@
     "empty": "Sponsor listesi yakında burada olacak.",
     "becomeTitle": "Sponsorumuz Olun",
     "becomeFallback": "Takımımıza destek olmak, mühendislik eğitimine ve Türkiye'nin su altı teknolojilerine doğrudan yatırım yapmak demek. Sponsorluk paketlerimiz için bizimle iletişime geçin.",
-    "downloadDeck": "Sponsorluk Dosyası (PDF)",
+    "downloadDeck": "Sponsorluk dosyası (PDF)",
     "contactUs": "İletişime geçin",
     "packagesEyebrow": "Sponsorluk paketleri",
     "packagesTitle": "Hangi katmanda ne sunuyoruz",

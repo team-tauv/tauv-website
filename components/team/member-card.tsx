@@ -46,12 +46,12 @@ export function MemberCard({ member }: { member: Member }) {
         {/* Kaptan aynı zamanda ekip lideri olabiliyor; iki rozet çakışmasın diye
             yalnızca üst unvan gösteriliyor. */}
         {member.isCaptain ? (
-          <span className="bg-ocean text-ocean-foreground absolute top-3 left-3 flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold tracking-wide uppercase">
+          <span className="bg-ocean text-ocean-foreground absolute top-3 left-3 flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-bold">
             <Anchor className="size-3" aria-hidden />
             {t("captain")}
           </span>
         ) : member.isLead ? (
-          <span className="bg-primary text-primary-foreground absolute top-3 left-3 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold tracking-wide uppercase">
+          <span className="bg-primary text-primary-foreground absolute top-3 left-3 rounded-md px-2 py-0.5 text-xs font-bold">
             {t("lead")}
           </span>
         ) : null}
@@ -103,7 +103,7 @@ export function MemberCard({ member }: { member: Member }) {
       </div>
 
       <div className="flex flex-1 flex-col items-center p-4 text-center">
-        <h3 className="w-full truncate text-sm font-bold">{member.name}</h3>
+        <h3 className="w-full text-sm font-bold break-words">{member.name}</h3>
         {member.role ? (
           <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{member.role}</p>
         ) : null}

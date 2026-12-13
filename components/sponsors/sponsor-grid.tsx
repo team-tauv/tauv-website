@@ -43,9 +43,7 @@ export function SponsorGrid({ sponsors }: { sponsors: Sponsors }) {
         return (
           <section key={tier}>
             <div className="flex items-center gap-4">
-              <h2 className="text-primary font-mono text-xs font-bold tracking-[0.2em] uppercase">
-                {t(tier)}
-              </h2>
+              <h2 className="eyebrow">{t(tier)}</h2>
               <span className="rule-glow h-px flex-1" aria-hidden />
             </div>
 

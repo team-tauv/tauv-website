@@ -38,17 +38,19 @@ export function Timeline({ competitions }: { competitions: Competitions }) {
       />
 
       {competitions.map((competition, index) => (
-        <FadeIn key={competition._id} as="li" index={index} className="relative pb-12 pl-8 sm:pl-12">
+        <FadeIn
+          key={competition._id}
+          as="li"
+          index={index}
+          className="relative pb-12 pl-8 sm:pl-12"
+        >
           <span
             aria-hidden
             className="bg-primary ring-background absolute top-1.5 left-0 size-4 rounded-full ring-4 sm:size-6"
           />
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <time
-              dateTime={competition.date ?? undefined}
-              className="text-primary font-mono text-xs font-bold tracking-[0.2em] uppercase"
-            >
+            <time dateTime={competition.date ?? undefined} className="eyebrow">
               {competition.date
                 ? format.dateTime(new Date(competition.date), { month: "long", year: "numeric" })
                 : competition.year}
@@ -114,7 +116,7 @@ export function Timeline({ competitions }: { competitions: Competitions }) {
                 <Link
                   key={vehicle._id}
                   href={{ pathname: "/vehicles/[slug]", params: { slug: vehicle.slug } }}
-                  className="border-primary/30 text-primary hover:bg-primary/10 inline-flex items-center rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors"
+                  className="border-primary/30 text-primary hover:bg-primary/10 inline-flex items-center rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors"
                 >
                   {vehicle.title}
                 </Link>

@@ -31,7 +31,7 @@ export function NewsCard({ item }: { item: NewsItem }) {
           {item.publishedAt ? (
             <time
               dateTime={item.publishedAt}
-              className="text-muted-foreground font-mono text-xs tracking-wide uppercase"
+              className="text-muted-foreground text-xs font-medium tabular-nums"
             >
               {format.dateTime(new Date(item.publishedAt), {
                 day: "2-digit",

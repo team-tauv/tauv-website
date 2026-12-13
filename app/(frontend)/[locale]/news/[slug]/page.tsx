@@ -101,10 +101,7 @@ export default async function NewsDetailPage(props: {
 
       <header className="mt-8">
         {item.publishedAt ? (
-          <time
-            dateTime={item.publishedAt}
-            className="text-primary font-mono text-xs tracking-[0.2em] uppercase"
-          >
+          <time dateTime={item.publishedAt} className="eyebrow">
             {format.dateTime(new Date(item.publishedAt), {
               day: "2-digit",
               month: "long",

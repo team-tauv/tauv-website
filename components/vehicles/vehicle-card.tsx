@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { SanityImageCropped } from "@/components/shared/sanity-image";
+import { formatSpecValue } from "@/lib/utils";
 import type { VEHICLES_QUERY_RESULT } from "@/types/sanity.types";
 
 type Vehicle = VEHICLES_QUERY_RESULT[number];
@@ -24,7 +25,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="size-full transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="bg-background/80 text-primary absolute top-3 left-3 rounded-md px-2.5 py-1 font-mono text-xs font-bold backdrop-blur-sm">
+        <span className="bg-background/80 text-foreground absolute top-3 left-3 rounded-md px-2.5 py-1 font-mono text-xs font-bold backdrop-blur-sm">
           {vehicle.type}
         </span>
       </div>
@@ -44,7 +45,9 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
             {vehicle.highlights.map((spec) => (
               <div key={spec.label}>
                 <dt className="text-muted-foreground text-xs">{spec.label}</dt>
-                <dd className="tabular text-foreground text-sm font-bold">{spec.value}</dd>
+                <dd className="tabular text-foreground text-sm font-bold">
+                  {formatSpecValue(spec.value)}
+                </dd>
               </div>
             ))}
           </dl>

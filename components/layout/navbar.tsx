@@ -71,7 +71,10 @@ export function Navbar({ vehicles }: { vehicles: NavVehicle[] }) {
         <DesktopNav vehicles={vehicles} />
 
         <div className="flex items-center gap-2">
-          <Button asChild size="sm" className="hidden lg:inline-flex">
+          {/* lg (1024px) genişliğinde altı menü maddesi + CTA + dil seçici
+              sığmıyor; CTA yalnızca xl'de üst çubukta. Hero ve mobil menüde
+              zaten var. */}
+          <Button asChild size="sm" className="hidden xl:inline-flex">
             <Link href="/sponsors">{tHero("ctaSponsor")}</Link>
           </Button>
           <LanguageSwitcher className="hidden sm:flex" />
@@ -80,7 +83,7 @@ export function Navbar({ vehicles }: { vehicles: NavVehicle[] }) {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
-            className="border-border text-foreground hover:border-primary hover:text-primary flex size-10 items-center justify-center rounded-lg border transition active:scale-90 active:duration-75 lg:hidden"
+            className="border-border text-foreground hover:border-primary hover:text-primary flex size-11 items-center justify-center rounded-lg border transition active:scale-90 active:duration-75 lg:hidden"
           >
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -157,7 +160,7 @@ export function Navbar({ vehicles }: { vehicles: NavVehicle[] }) {
                           <li key={child.key}>
                             <Link
                               href={child.href}
-                              className="text-muted-foreground hover:text-primary block rounded-lg px-3 py-2 text-sm transition-colors"
+                              className="text-muted-foreground hover:text-primary block rounded-lg px-3 py-2.5 text-sm transition-colors"
                             >
                               {child.label}
                             </Link>
@@ -168,6 +171,11 @@ export function Navbar({ vehicles }: { vehicles: NavVehicle[] }) {
                   </li>
                 );
               })}
+              <li className="mt-3">
+                <Button asChild className="w-full">
+                  <Link href="/sponsors">{tHero("ctaSponsor")}</Link>
+                </Button>
+              </li>
               <li className="mt-2 sm:hidden">
                 <LanguageSwitcher className="w-fit" />
               </li>

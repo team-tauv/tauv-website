@@ -19,7 +19,7 @@ export function Footer({ socials, contactEmail }: FooterProps) {
   const links = resolveSocials(socials);
 
   return (
-    <footer className="border-border bg-surface/30 mt-24 border-t">
+    <footer className="border-border bg-surface/30 border-t">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
           <div>
@@ -49,7 +49,7 @@ export function Footer({ socials, contactEmail }: FooterProps) {
               {contactEmail ? (
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="text-primary inline-block font-mono text-sm hover:underline"
+                  className="text-primary inline-block text-sm hover:underline"
                 >
                   {contactEmail}
                 </a>

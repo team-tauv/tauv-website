@@ -58,7 +58,7 @@ export function SponsorshipPackages({ packages }: { packages: Packages }) {
           >
             <div className="flex items-center gap-2">
               <Star className={cn("size-4 shrink-0 fill-current", accent)} aria-hidden />
-              <h3 className="font-mono text-xs font-bold tracking-[0.2em] uppercase">
+              <h3 className="text-xs font-bold tracking-[0.16em] uppercase">
                 {t(pkg.tier ?? "supplier")}
               </h3>
             </div>

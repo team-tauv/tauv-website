@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, formatSpecValue } from "@/lib/utils";
 import { specIcon } from "@/components/vehicles/spec-icon";
 
 type Spec = {
@@ -50,7 +50,7 @@ export function SpecCards({
             />
             <p
               className={cn(
-                "mt-2.5 text-[11px] tracking-wide uppercase",
+                "mt-2.5 text-xs tracking-wide uppercase",
                 overlay ? "text-white/60" : "text-muted-foreground",
               )}
             >
@@ -62,7 +62,7 @@ export function SpecCards({
                 overlay ? "text-white" : spec.highlight && "text-primary",
               )}
             >
-              {spec.value}
+              {formatSpecValue(spec.value)}
             </p>
           </li>
         );

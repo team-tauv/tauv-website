@@ -35,7 +35,9 @@ export function ContactForm() {
   }
 
   const fieldClass =
-    "w-full rounded-lg border border-input bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors focus:border-primary";
+    // text-base mobilde şart: iOS Safari 16px altındaki alana odaklanınca
+    // sayfayı yakınlaştırıyor.
+    "w-full rounded-lg border border-input bg-surface px-4 py-3 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-colors focus:border-primary";
 
   /** Zod mesajları çeviri anahtarı olarak geliyor; burada cümleye dönüyor. */
   const messageFor = (key?: string) => (key ? tErrors(key) : undefined);

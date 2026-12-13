@@ -51,7 +51,7 @@ export default async function ContactPage(props: { params: Promise<{ locale: str
               </h2>
               <a
                 href={`mailto:${data.contactEmail}`}
-                className="text-primary font-mono text-sm break-all hover:underline"
+                className="text-primary text-sm break-all hover:underline"
               >
                 {data.contactEmail}
               </a>

@@ -15,9 +15,7 @@ export function Achievements({ achievements }: { achievements: Achievements }) {
   return (
     <section className="mt-24">
       <div className="flex items-center gap-4">
-        <h2 className="text-primary font-mono text-xs font-bold tracking-[0.2em] uppercase">
-          {t("achievementsTitle")}
-        </h2>
+        <h2 className="eyebrow">{t("achievementsTitle")}</h2>
         <span className="rule-glow h-px flex-1" aria-hidden />
       </div>
 

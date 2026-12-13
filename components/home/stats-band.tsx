@@ -25,7 +25,7 @@ function Counter({ value, suffix }: { value: number; suffix?: string | null }) {
   }, [inView, value, reduceMotion]);
 
   return (
-    <span ref={ref} className="tabular text-primary text-4xl font-bold sm:text-5xl">
+    <span ref={ref} className="tabular text-foreground text-4xl font-bold sm:text-5xl">
       {display}
       {suffix}
     </span>

@@ -60,18 +60,14 @@ export default async function AboutPage(props: { params: Promise<{ locale: strin
         <div className="mt-20 grid gap-8 md:grid-cols-2">
           {data?.mission ? (
             <FadeIn className="border-border bg-surface rounded-2xl border p-8">
-              <h2 className="text-primary font-mono text-xs font-bold tracking-[0.2em] uppercase">
-                {t("mission")}
-              </h2>
+              <h2 className="eyebrow">{t("mission")}</h2>
               <PortableText value={data.mission} className="mt-4" />
             </FadeIn>
           ) : null}
 
           {data?.vision ? (
             <FadeIn index={1} className="border-border bg-surface rounded-2xl border p-8">
-              <h2 className="text-primary font-mono text-xs font-bold tracking-[0.2em] uppercase">
-                {t("vision")}
-              </h2>
+              <h2 className="eyebrow">{t("vision")}</h2>
               <PortableText value={data.vision} className="mt-4" />
             </FadeIn>
           ) : null}

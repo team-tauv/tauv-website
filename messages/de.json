@@ -15,8 +15,7 @@
     "titleFallback": "Team für unbemannte Unterwassersysteme der Türkisch-Deutschen Universität",
     "taglineFallback": "Zukunft in der Tiefe, Tiefe in der Zukunft.",
     "ctaVehicles": "Unsere Fahrzeuge entdecken",
-    "ctaSponsor": "Sponsor werden",
-    "scrollHint": "Nach unten scrollen"
+    "ctaSponsor": "Sponsor werden"
   },
   "home": {
     "aboutTitle": "Ein studentisches Team, das unter Wasser lernt",
@@ -37,7 +36,9 @@
     "newsEyebrow": "Blog",
     "newsTitle": "Neueste Beiträge",
     "newsAll": "Alle Beiträge",
-    "newsEmpty": "Noch keine Beiträge veröffentlicht."
+    "newsEmpty": "Noch keine Beiträge veröffentlicht.",
+    "marqueePause": "Laufband anhalten",
+    "marqueePlay": "Laufband abspielen"
   },
   "news": {
     "eyebrow": "Journal",
