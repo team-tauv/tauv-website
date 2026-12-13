@@ -14,6 +14,7 @@ import { Footer } from "@/components/layout/footer";
 import { LogoFilters } from "@/components/shared/logo-filters";
 import { FETCH_OPTIONS, sanityFetch, SanityLive } from "@/sanity/lib/live";
 import { NAV_VEHICLES_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
+import { getSeoDefaults, SITE_URL } from "@/lib/seo";
 
 /** Tüm diller derleme anında üretilir — istek anında locale çözümlenmez. */
 export function generateStaticParams() {
@@ -24,15 +25,42 @@ export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await props.params;
-  const t = await getTranslations({ locale, namespace: "metadata" });
+  const [t, defaults] = await Promise.all([
+    getTranslations({ locale, namespace: "metadata" }),
+    getSeoDefaults(locale),
+  ]);
 
+  const siteName = t("siteName");
+
+  /**
+   * Yalnızca site geneli alanlar. Kanonik adres, hreflang ve sayfaya özgü
+   * OG/Twitter alanları her sayfada lib/seo.ts → buildMetadata ile kuruluyor;
+   * buraya konsalar alt sayfalar ana sayfanın kanoniğini miras alırdı.
+   * Buradaki openGraph yalnızca kendi metadata'sı olmayan sayfalar (404) için.
+   */
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-    title: { default: t("defaultTitle"), template: `%s · ${t("siteName")}` },
-    description: t("defaultDescription"),
+    metadataBase: new URL(SITE_URL),
+    title: { default: defaults?.title || t("defaultTitle"), template: `%s · ${siteName}` },
+    description: defaults?.description || t("defaultDescription"),
+    applicationName: siteName,
+    authors: [{ name: `${siteName} — ${t("orgName")}`, url: SITE_URL }],
+    creator: siteName,
+    publisher: siteName,
+    formatDetection: { telephone: false, address: false, email: false },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       type: "website",
-      siteName: t("siteName"),
+      siteName,
       locale: openGraphLocales[locale as Locale] ?? openGraphLocales[defaultLocale],
     },
   };

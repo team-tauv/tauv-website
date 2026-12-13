@@ -3,6 +3,7 @@ import { Download, Mail } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { defaultLocale } from "@/lib/locales";
+import { buildMetadata } from "@/lib/seo";
 import { FETCH_OPTIONS, sanityFetch } from "@/sanity/lib/live";
 import {
   ACHIEVEMENTS_QUERY,
@@ -22,8 +23,13 @@ export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await props.params;
-  const t = await getTranslations({ locale, namespace: "sponsors" });
-  return { title: t("title"), description: t("description") };
+  const t = await getTranslations({ locale, namespace: "seo.sponsors" });
+  return buildMetadata({
+    locale,
+    href: "/sponsors",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function SponsorsPage(props: { params: Promise<{ locale: string }> }) {
@@ -48,6 +54,7 @@ export default async function SponsorsPage(props: { params: Promise<{ locale: st
           katman/karşılık tablosu en üstte, kanıt (metrikler, dereceler) altında.
           "Destekçilerimiz" başlığı ise ait olduğu yerde: sponsor logolarının üstünde. */}
       <SectionHeading
+        as="h1"
         eyebrow={t("packagesEyebrow")}
         title={t("packagesTitle")}
         description={t("packagesDescription")}

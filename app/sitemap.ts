@@ -1,31 +1,25 @@
 import type { MetadataRoute } from "next";
-import { getPathname } from "@/i18n/navigation";
-import { locales, defaultLocale, type Locale } from "@/lib/locales";
+import { locales } from "@/lib/locales";
+import { absoluteUrl, languageAlternates, type Href } from "@/lib/seo";
 import { DEPARTMENT_VALUES } from "@/lib/taxonomy";
 import { FETCH_OPTIONS, sanityFetch } from "@/sanity/lib/live";
 import { NEWS_SLUGS_QUERY, VEHICLE_SLUGS_QUERY } from "@/sanity/lib/queries";
 
-const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-
-type Href = Parameters<typeof getPathname>[0]["href"];
-
-function absolute(href: Href, locale: Locale) {
-  return `${baseUrl}${getPathname({ href, locale })}`;
-}
-
 /**
- * Her giriş, diğer dillerdeki karşılıklarını `alternates.languages` ile bildirir.
- * Arama motoru böylece /araclar, /en/vehicles ve /de/fahrzeuge'yi ayrı sayfalar
- * değil aynı sayfanın dil sürümleri olarak görür.
+ * Bir sayfanın her dil sürümü ayrı bir <url> olarak yazılır ve her biri
+ * kümenin tamamını (kendisi dahil) `alternates.languages` ile bildirir —
+ * Google'ın örneğindeki biçim. Arama motoru böylece /araclar, /en/vehicles ve
+ * /de/fahrzeuge'yi aynı sayfanın dil sürümleri olarak görür. Küme <head>'deki
+ * hreflang ile aynı fonksiyondan geliyor (lib/seo.ts); ikisi çelişirse Google
+ * çifti yok sayar.
  */
-function entry(href: Href, lastModified?: string): MetadataRoute.Sitemap[number] {
-  return {
-    url: absolute(href, defaultLocale),
+function entries(href: Href, lastModified?: string | null): MetadataRoute.Sitemap {
+  const languages = languageAlternates(href);
+  return locales.map((locale) => ({
+    url: absoluteUrl(href, locale),
     ...(lastModified ? { lastModified } : {}),
-    alternates: {
-      languages: Object.fromEntries(locales.map((locale) => [locale, absolute(href, locale)])),
-    },
-  };
+    alternates: { languages },
+  }));
 }
 
 const STATIC_PAGES = [
@@ -45,23 +39,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   return [
-    ...STATIC_PAGES.map((href) => entry(href)),
+    ...STATIC_PAGES.flatMap((href) => entries(href)),
 
     /**
      * Departman sayfaları yalnızca üst menünün açılır panelinden erişilebiliyor
      * ve o panel açılmadan DOM'a girmiyor — yani tarayıcı robotları bu
      * sayfaları bağlantı üzerinden bulamaz. Sitemap tek keşif yolu.
      */
-    ...DEPARTMENT_VALUES.map((department) =>
-      entry({ pathname: "/about/[department]", params: { department } }),
+    ...DEPARTMENT_VALUES.flatMap((department) =>
+      entries({ pathname: "/about/[department]", params: { department } }),
     ),
 
     ...vehicles.data
       .filter((item) => item.slug)
-      .map((item) => entry({ pathname: "/vehicles/[slug]", params: { slug: item.slug! } })),
+      .flatMap((item) =>
+        entries({ pathname: "/vehicles/[slug]", params: { slug: item.slug! } }, item._updatedAt),
+      ),
 
     ...news.data
       .filter((item) => item.slug)
-      .map((item) => entry({ pathname: "/news/[slug]", params: { slug: item.slug! } })),
+      .flatMap((item) =>
+        entries({ pathname: "/news/[slug]", params: { slug: item.slug! } }, item._updatedAt),
+      ),
   ];
 }

@@ -71,14 +71,18 @@ export const FEATURED_VEHICLE_QUERY = defineQuery(`
   }
 `);
 
-/** generateStaticParams için — dil parametresi gerektirmez. */
+/**
+ * generateStaticParams ve sitemap için — dil parametresi gerektirmez.
+ * `_updatedAt` sitemap'teki `lastModified` alanını besliyor.
+ */
 export const VEHICLE_SLUGS_QUERY = defineQuery(`
-  *[_type == "vehicle" && defined(slug.current)]{ "slug": slug.current }
+  *[_type == "vehicle" && defined(slug.current)]{ "slug": slug.current, _updatedAt }
 `);
 
 export const VEHICLE_BY_SLUG_QUERY = defineQuery(`
   *[_type == "vehicle" && slug.current == $slug][0] {
     ${VEHICLE_CARD},
+    _updatedAt,
     renderUrl,
     "model3dUrl": model3d.asset->url,
     modelPoster{${IMAGE}},
@@ -241,12 +245,13 @@ export const LATEST_NEWS_QUERY = defineQuery(`
 `);
 
 export const NEWS_SLUGS_QUERY = defineQuery(`
-  *[_type == "news" && defined(slug.current)]{ "slug": slug.current }
+  *[_type == "news" && defined(slug.current)]{ "slug": slug.current, _updatedAt }
 `);
 
 export const NEWS_BY_SLUG_QUERY = defineQuery(`
   *[_type == "news" && slug.current == $slug][0] {
     ${NEWS_CARD},
+    _updatedAt,
     "content": coalesce(content[language == $locale][0].value, content[language == $defaultLocale][0].value),
     "relatedVehicle": relatedVehicle->{ ${VEHICLE_CARD} },
     ${SEO}
@@ -289,5 +294,24 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
       "description": coalesce(defaultSeo.description[language == $locale][0].value, defaultSeo.description[language == $defaultLocale][0].value),
       "ogImage": defaultSeo.ogImage{${IMAGE}}
     }
+  }
+`);
+
+/**
+ * Her sayfanın generateMetadata'sı bunu çağırıyor (lib/seo.ts), o yüzden
+ * SITE_SETTINGS_QUERY'nin tamamı yerine yalnızca SEO'nun ihtiyacı olan alanlar.
+ *
+ * Paylaşım görseli yedek zinciri: Site Ayarları → SEO → paylaşım görseli,
+ * yoksa takım fotoğrafı, o da yoksa hero kapak görseli.
+ */
+export const SEO_DEFAULTS_QUERY = defineQuery(`
+  *[_type == "siteSettings"][0] {
+    "title": coalesce(defaultSeo.title[language == $locale][0].value, defaultSeo.title[language == $defaultLocale][0].value),
+    "description": coalesce(defaultSeo.description[language == $locale][0].value, defaultSeo.description[language == $defaultLocale][0].value),
+    "ogImage": defaultSeo.ogImage{${IMAGE}},
+    teamPhoto{${IMAGE}},
+    heroPoster{${IMAGE}},
+    contactEmail,
+    socials[]{ platform, url }
   }
 `);

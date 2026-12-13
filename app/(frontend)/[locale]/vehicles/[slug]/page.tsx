@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { defaultLocale } from "@/lib/locales";
+import { absoluteUrl, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { FETCH_OPTIONS, sanityFetch } from "@/sanity/lib/live";
 import { VEHICLE_BY_SLUG_QUERY, VEHICLE_SLUGS_QUERY } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
@@ -13,6 +14,7 @@ import { PortableText } from "@/components/shared/portable-text";
 import { SpecCards } from "@/components/vehicles/spec-cards";
 import { VehicleGallery } from "@/components/vehicles/vehicle-gallery";
 import { VehicleModelViewer } from "@/components/vehicles/vehicle-model-viewer";
+import { JsonLd } from "@/components/shared/json-ld";
 
 export async function generateStaticParams() {
   const { data } = await sanityFetch({
@@ -42,36 +44,31 @@ export async function generateMetadata(props: {
   const vehicle = await getVehicle(locale, slug);
   if (!vehicle) return {};
 
-  const ogSource = vehicle.seo?.ogImage?.asset ? vehicle.seo.ogImage : vehicle.mainImage;
+  const t = await getTranslations({ locale, namespace: "seo.vehicle" });
 
-  return {
-    title: vehicle.seo?.title ?? vehicle.title ?? undefined,
-    description: vehicle.seo?.description ?? vehicle.tagline ?? undefined,
-    ...(vehicle.seo?.noIndex ? { robots: { index: false, follow: false } } : {}),
-    openGraph: {
-      type: "article",
-      title: vehicle.title ?? undefined,
-      description: vehicle.tagline ?? undefined,
-      ...(ogSource?.asset
-        ? {
-            images: [
-              {
-                url: urlFor({
-                  _type: "image",
-                  asset: { _type: "reference", _ref: ogSource.asset._id },
-                })
-                  .width(1200)
-                  .height(630)
-                  .fit("crop")
-                  .url(),
-                width: 1200,
-                height: 630,
-              },
-            ],
-          }
-        : {}),
-    },
+  // Yalnızca araç adı ("Altay · TAUV") aramada hiçbir şey anlatmıyor; CMS'te
+  // SEO başlığı girilmediyse tip ve yıl eklenmiş bir başlık kuruluyor.
+  const values = {
+    name: vehicle.title ?? slug,
+    type: vehicle.type ?? "",
+    year: vehicle.year ?? "",
   };
+  const complete = Boolean(vehicle.title && vehicle.type && vehicle.year);
+
+  return buildMetadata({
+    locale,
+    href: { pathname: "/vehicles/[slug]", params: { slug } },
+    title: vehicle.seo?.title || (complete ? t("title", values) : vehicle.title),
+    // Slogan alanı bazı araçlarda uzun bir paragraf; buildMetadata 160
+    // karaktere kırpıyor. Hiç yoksa şablon açıklama.
+    description:
+      vehicle.seo?.description ||
+      vehicle.tagline ||
+      (complete ? t("description", values) : undefined),
+    image: vehicle.seo?.ogImage?.asset ? vehicle.seo.ogImage : vehicle.mainImage,
+    imageAlt: vehicle.title,
+    noIndex: vehicle.seo?.noIndex ?? false,
+  });
 }
 
 export default async function VehicleDetailPage(props: {
@@ -84,6 +81,7 @@ export default async function VehicleDetailPage(props: {
   if (!vehicle) notFound();
 
   const t = await getTranslations({ locale, namespace: "vehicle" });
+  const tSeo = await getTranslations({ locale, namespace: "seo" });
 
   // Model yüklenene kadar gösterilen kare. Ayrı poster girilmediyse kapak görseli.
   const hasSpecs = Boolean(vehicle.specs && vehicle.specs.length > 0);
@@ -104,6 +102,16 @@ export default async function VehicleDetailPage(props: {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24 lg:px-8">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: tSeo("home.breadcrumb"), url: absoluteUrl("/", locale) },
+          { name: t("listTitle"), url: absoluteUrl("/vehicles", locale) },
+          {
+            name: vehicle.title ?? slug,
+            url: absoluteUrl({ pathname: "/vehicles/[slug]", params: { slug } }, locale),
+          },
+        ])}
+      />
       <Link
         href="/vehicles"
         className="text-muted-foreground hover:text-primary -my-3 inline-flex min-h-11 items-center gap-1.5 text-sm transition-colors"

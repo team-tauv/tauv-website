@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { cn } from "@/lib/utils";
 import { defaultLocale } from "@/lib/locales";
+import { buildMetadata } from "@/lib/seo";
 import { FETCH_OPTIONS, sanityFetch } from "@/sanity/lib/live";
 import { MEMBERS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { SanityImageCropped } from "@/components/shared/sanity-image";
@@ -14,8 +15,13 @@ export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await props.params;
-  const t = await getTranslations({ locale, namespace: "about" });
-  return { title: t("title"), description: t("description") };
+  const t = await getTranslations({ locale, namespace: "seo.about" });
+  return buildMetadata({
+    locale,
+    href: "/about",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function AboutPage(props: { params: Promise<{ locale: string }> }) {
@@ -35,7 +41,12 @@ export default async function AboutPage(props: { params: Promise<{ locale: strin
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24 lg:px-8">
-      <SectionHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+      <SectionHeading
+        as="h1"
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
+      />
 
       {data?.aboutIntro ? (
         <FadeIn className="mt-10 max-w-3xl">

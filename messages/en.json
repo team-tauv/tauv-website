@@ -207,6 +207,44 @@
   "metadata": {
     "siteName": "TAUV",
     "defaultTitle": "TAUV — Unmanned Underwater Systems Team",
-    "defaultDescription": "The Unmanned Underwater Systems Team of the Turkish-German University. We design and build autonomous underwater vehicles and compete at TEKNOFEST and the TAC Challenge."
+    "defaultDescription": "The Unmanned Underwater Systems Team of the Turkish-German University. We design and build autonomous underwater vehicles and compete at TEKNOFEST and the TAC Challenge.",
+    "orgName": "Unmanned Underwater Systems Team"
+  },
+  "seo": {
+    "home": {
+      "breadcrumb": "Home"
+    },
+    "about": {
+      "title": "About Us: Underwater Robotics Team",
+      "description": "TAUV is the underwater robotics team of the Turkish-German University. Meet our mission, our vision and the teams building autonomous underwater vehicles."
+    },
+    "vehicles": {
+      "title": "Our Vehicles: Autonomous Underwater Vehicles",
+      "description": "The autonomous (AUV) and remotely operated (ROV) underwater vehicles TAUV designs and builds: technical specs, 3D models, galleries and competition history."
+    },
+    "competitions": {
+      "title": "Competitions: TEKNOFEST and TAC Challenge",
+      "description": "TAUV's entries and results at TEKNOFEST Unmanned Underwater Systems and the TAC Challenge, and our season-by-season underwater robotics journey."
+    },
+    "sponsors": {
+      "title": "Sponsorship: Support Underwater Robotics",
+      "description": "TAUV sponsorship packages, supporters and achievements. Back the Turkish-German University's underwater robotics team and take your brand to competitions."
+    },
+    "news": {
+      "title": "Blog: Underwater Robotics and Competition Logs",
+      "description": "The TAUV blog: team news, TEKNOFEST and TAC Challenge competition logs, autonomous underwater vehicle development stories and technical write-ups."
+    },
+    "contact": {
+      "title": "Contact: Sponsorship and Joining the Team",
+      "description": "Get in touch with TAUV about sponsorship, collaboration, press or joining the team. Turkish-German University, Beykoz, Istanbul, Türkiye."
+    },
+    "department": {
+      "title": "{department} Team",
+      "description": "TAUV's {department} team: the members of the Turkish-German University underwater robotics team working on autonomous underwater vehicles, and their roles."
+    },
+    "vehicle": {
+      "title": "{name}: {year} {type} Underwater Vehicle",
+      "description": "{name} is the {type} underwater vehicle TAUV developed for the {year} season. Technical specs, 3D model, gallery and the competitions it entered."
+    }
   }
 }

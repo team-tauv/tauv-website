@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { defaultLocale } from "@/lib/locales";
+import { buildMetadata } from "@/lib/seo";
 import { FETCH_OPTIONS, sanityFetch } from "@/sanity/lib/live";
 import { VEHICLES_QUERY } from "@/sanity/lib/queries";
 import { FadeIn } from "@/components/shared/fade-in";
@@ -11,8 +12,13 @@ export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await props.params;
-  const t = await getTranslations({ locale, namespace: "vehicle" });
-  return { title: t("listTitle"), description: t("listDescription") };
+  const t = await getTranslations({ locale, namespace: "seo.vehicles" });
+  return buildMetadata({
+    locale,
+    href: "/vehicles",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function VehiclesPage(props: { params: Promise<{ locale: string }> }) {
@@ -29,6 +35,7 @@ export default async function VehiclesPage(props: { params: Promise<{ locale: st
   return (
     <div className="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24 lg:px-8">
       <SectionHeading
+        as="h1"
         eyebrow={t("listEyebrow")}
         title={t("listTitle")}
         description={t("listDescription")}

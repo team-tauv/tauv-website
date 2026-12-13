@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,8 +8,9 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       // Studio kimlik doğrulama arkasında ama yine de dizine girmesin —
       // arama sonucunda "TAUV İçerik Yönetimi" görünmesinin anlamı yok.
-      disallow: ["/studio"],
+      // /api/ yalnızca form ve Studio uç noktaları; taranacak içerik yok.
+      disallow: ["/studio", "/api/"],
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

@@ -5,12 +5,20 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { defaultLocale } from "@/lib/locales";
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  buildMetadata,
+  clampText,
+  ogImage,
+  organizationRef,
+} from "@/lib/seo";
 import { FETCH_OPTIONS, sanityFetch } from "@/sanity/lib/live";
 import { NEWS_BY_SLUG_QUERY, NEWS_SLUGS_QUERY } from "@/sanity/lib/queries";
-import { urlFor } from "@/sanity/lib/image";
 import { SanityImageCropped } from "@/components/shared/sanity-image";
 import { PortableText } from "@/components/shared/portable-text";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
+import { JsonLd } from "@/components/shared/json-ld";
 
 /**
  * Tüm haber slug'ları derleme anında üretilir. Slug diller arasında ortak
@@ -44,37 +52,18 @@ export async function generateMetadata(props: {
   const item = await getNews(locale, slug);
   if (!item) return {};
 
-  const ogSource = item.seo?.ogImage?.asset ? item.seo.ogImage : item.coverImage;
-
-  return {
-    title: item.seo?.title ?? item.title ?? undefined,
-    description: item.seo?.description ?? item.excerpt ?? undefined,
-    ...(item.seo?.noIndex ? { robots: { index: false, follow: false } } : {}),
-    openGraph: {
-      type: "article",
-      title: item.title ?? undefined,
-      description: item.excerpt ?? undefined,
-      publishedTime: item.publishedAt ?? undefined,
-      ...(ogSource?.asset
-        ? {
-            images: [
-              {
-                url: urlFor({
-                  _type: "image",
-                  asset: { _type: "reference", _ref: ogSource.asset._id },
-                })
-                  .width(1200)
-                  .height(630)
-                  .fit("crop")
-                  .url(),
-                width: 1200,
-                height: 630,
-              },
-            ],
-          }
-        : {}),
-    },
-  };
+  return buildMetadata({
+    locale,
+    href: { pathname: "/news/[slug]", params: { slug } },
+    title: item.seo?.title || item.title,
+    description: item.seo?.description || item.excerpt,
+    image: item.seo?.ogImage?.asset ? item.seo.ogImage : item.coverImage,
+    imageAlt: item.title,
+    type: "article",
+    publishedTime: item.publishedAt,
+    modifiedTime: item._updatedAt,
+    noIndex: item.seo?.noIndex ?? false,
+  });
 }
 
 export default async function NewsDetailPage(props: {
@@ -87,10 +76,39 @@ export default async function NewsDetailPage(props: {
   if (!item) notFound();
 
   const t = await getTranslations({ locale, namespace: "news" });
+  const tSeo = await getTranslations({ locale, namespace: "seo" });
+  const tMeta = await getTranslations({ locale, namespace: "metadata" });
   const format = await getFormatter({ locale });
+
+  const url = absoluteUrl({ pathname: "/news/[slug]", params: { slug } }, locale);
+  const image = ogImage(item.coverImage, item.title);
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      mainEntityOfPage: url,
+      url,
+      headline: item.title,
+      description: clampText(item.seo?.description || item.excerpt),
+      ...(image ? { image: [image.url] } : {}),
+      ...(item.publishedAt ? { datePublished: item.publishedAt } : {}),
+      ...(item._updatedAt ? { dateModified: item._updatedAt } : {}),
+      inLanguage: locale,
+      author: organizationRef(tMeta("siteName")),
+      publisher: organizationRef(tMeta("siteName")),
+    },
+    breadcrumbJsonLd([
+      { name: tSeo("home.breadcrumb"), url: absoluteUrl("/", locale) },
+      { name: t("title"), url: absoluteUrl("/news", locale) },
+      { name: item.title ?? slug, url },
+    ]),
+  ];
 
   return (
     <article className="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24 lg:px-8">
+      <JsonLd data={jsonLd} />
       <Link
         href="/news"
         className="text-muted-foreground hover:text-primary -my-3 inline-flex min-h-11 items-center gap-1.5 text-sm transition-colors"

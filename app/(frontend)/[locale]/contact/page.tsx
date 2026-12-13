@@ -6,6 +6,7 @@ import { FETCH_OPTIONS, sanityFetch } from "@/sanity/lib/live";
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { resolveSocials } from "@/lib/constants";
 import { SOCIAL_PLATFORM_LABELS } from "@/lib/taxonomy";
+import { buildMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { SocialIcon } from "@/components/shared/social-icon";
@@ -15,8 +16,13 @@ export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await props.params;
-  const t = await getTranslations({ locale, namespace: "contact" });
-  return { title: t("title"), description: t("description") };
+  const t = await getTranslations({ locale, namespace: "seo.contact" });
+  return buildMetadata({
+    locale,
+    href: "/contact",
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function ContactPage(props: { params: Promise<{ locale: string }> }) {
@@ -35,7 +41,12 @@ export default async function ContactPage(props: { params: Promise<{ locale: str
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24 lg:px-8">
-      <SectionHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+      <SectionHeading
+        as="h1"
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
+      />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
         <div className="min-w-0">

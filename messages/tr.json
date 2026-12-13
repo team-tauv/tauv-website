@@ -207,6 +207,44 @@
   "metadata": {
     "siteName": "TAUV",
     "defaultTitle": "TAUV — İnsansız Su Altı Sistemleri Takımı",
-    "defaultDescription": "Türk-Alman Üniversitesi İnsansız Su Altı Sistemleri Takımı. Otonom su altı araçları tasarlıyor, üretiyor ve TEKNOFEST ile TAC Challenge'da yarışıyoruz."
+    "defaultDescription": "Türk-Alman Üniversitesi İnsansız Su Altı Sistemleri Takımı. Otonom su altı araçları tasarlıyor, üretiyor ve TEKNOFEST ile TAC Challenge'da yarışıyoruz.",
+    "orgName": "İnsansız Su Altı Sistemleri Takımı"
+  },
+  "seo": {
+    "home": {
+      "breadcrumb": "Ana Sayfa"
+    },
+    "about": {
+      "title": "Hakkımızda: Su Altı Robotiği Takımı",
+      "description": "TAUV, Türk-Alman Üniversitesi'nin su altı robotiği takımı. Misyonumuzu, vizyonumuzu ve otonom su altı araçları geliştiren ekiplerimizi tanıyın."
+    },
+    "vehicles": {
+      "title": "Araçlarımız: Otonom Su Altı Araçları",
+      "description": "TAUV'un tasarlayıp ürettiği otonom (AUV) ve uzaktan kumandalı (ROV) su altı araçları: teknik özellikler, 3B modeller, galeriler ve yarışma geçmişi."
+    },
+    "competitions": {
+      "title": "Yarışmalar: TEKNOFEST ve TAC Challenge",
+      "description": "TAUV'un TEKNOFEST İnsansız Su Altı Sistemleri ve TAC Challenge yarışmalarındaki katılımları, dereceleri ve sezon sezon su altı robotiği yolculuğu."
+    },
+    "sponsors": {
+      "title": "Sponsorluk: Su Altı Robotiğini Destekleyin",
+      "description": "TAUV sponsorluk paketleri, destekçilerimiz ve başarılarımız. Türk-Alman Üniversitesi su altı robotiği takımını destekleyin, markanızı yarışmalara taşıyın."
+    },
+    "news": {
+      "title": "Blog: Su Altı Robotiği ve Yarışma Günlükleri",
+      "description": "TAUV blogu: takım haberleri, TEKNOFEST ve TAC Challenge yarışma günlükleri, otonom su altı aracı geliştirme süreçleri ve teknik yazılar."
+    },
+    "contact": {
+      "title": "İletişim: Sponsorluk ve Takıma Katılım",
+      "description": "TAUV ile iletişime geçin: sponsorluk, iş birliği, basın veya takıma katılım için bize yazın. Türk-Alman Üniversitesi, Beykoz / İstanbul."
+    },
+    "department": {
+      "title": "{department} Ekibi",
+      "description": "TAUV {department} ekibi: Türk-Alman Üniversitesi su altı robotiği takımında otonom su altı araçları üzerinde çalışan üyelerimiz ve görevleri."
+    },
+    "vehicle": {
+      "title": "{name}: {year} {type} Su Altı Aracı",
+      "description": "{name}, TAUV'un {year} sezonunda geliştirdiği {type} su altı aracı. Teknik özellikler, 3B model, galeri ve katıldığı yarışmalar bu sayfada."
+    }
   }
 }

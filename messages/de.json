@@ -207,6 +207,44 @@
   "metadata": {
     "siteName": "TAUV",
     "defaultTitle": "TAUV — Team für unbemannte Unterwassersysteme",
-    "defaultDescription": "Das Team für unbemannte Unterwassersysteme der Türkisch-Deutschen Universität. Wir entwerfen und bauen autonome Unterwasserfahrzeuge und treten bei TEKNOFEST und der TAC Challenge an."
+    "defaultDescription": "Das Team für unbemannte Unterwassersysteme der Türkisch-Deutschen Universität. Wir entwerfen und bauen autonome Unterwasserfahrzeuge und treten bei TEKNOFEST und der TAC Challenge an.",
+    "orgName": "Team für unbemannte Unterwassersysteme"
+  },
+  "seo": {
+    "home": {
+      "breadcrumb": "Startseite"
+    },
+    "about": {
+      "title": "Über uns: Team für Unterwasserrobotik",
+      "description": "TAUV ist das Unterwasserrobotik-Team der Türkisch-Deutschen Universität. Lernen Sie unsere Mission, Vision und die Teams hinter unseren Fahrzeugen kennen."
+    },
+    "vehicles": {
+      "title": "Fahrzeuge: Autonome Unterwasserfahrzeuge",
+      "description": "Die autonomen (AUV) und ferngesteuerten (ROV) Unterwasserfahrzeuge von TAUV: technische Daten, 3D-Modelle, Galerien und Wettbewerbsgeschichte."
+    },
+    "competitions": {
+      "title": "Wettbewerbe: TEKNOFEST und TAC Challenge",
+      "description": "Die Teilnahmen und Platzierungen von TAUV bei TEKNOFEST Unbemannte Unterwassersysteme und der TAC Challenge – unser Weg in der Unterwasserrobotik."
+    },
+    "sponsors": {
+      "title": "Sponsoring: Unterwasserrobotik fördern",
+      "description": "Sponsoring-Pakete, Unterstützer und Erfolge von TAUV. Fördern Sie das Unterwasserrobotik-Team der Türkisch-Deutschen Universität und zeigen Sie Ihre Marke."
+    },
+    "news": {
+      "title": "Blog: Unterwasserrobotik und Wettbewerbe",
+      "description": "Der TAUV-Blog: Neuigkeiten aus dem Team, Berichte von TEKNOFEST und der TAC Challenge, die Entwicklung autonomer Unterwasserfahrzeuge und Fachbeiträge."
+    },
+    "contact": {
+      "title": "Kontakt: Sponsoring und Teambeitritt",
+      "description": "Kontaktieren Sie TAUV zu Sponsoring, Zusammenarbeit, Presse oder Teambeitritt. Türkisch-Deutsche Universität, Beykoz, Istanbul, Türkei."
+    },
+    "department": {
+      "title": "Bereich {department}",
+      "description": "Der Bereich {department} von TAUV: die Mitglieder des Unterwasserrobotik-Teams der Türkisch-Deutschen Universität, die an autonomen Fahrzeugen arbeiten."
+    },
+    "vehicle": {
+      "title": "{name}: {type}-Unterwasserfahrzeug ({year})",
+      "description": "{name} ist das {type}-Unterwasserfahrzeug, das TAUV für die Saison {year} entwickelt hat. Technische Daten, 3D-Modell, Galerie und Wettbewerbe."
+    }
   }
 }
