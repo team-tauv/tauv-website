@@ -32,12 +32,22 @@ function isHeic(file: File) {
 async function toWebp(file: File): Promise<File> {
   // ~3 MB'lık WASM; yalnızca HEIC geldiğinde yüklensin.
   const { heicTo } = await import("heic-to");
-  let blob = await heicTo({ blob: file, type: "image/webp", quality: QUALITY });
+  // Yön (iPhone'un döndürme bilgisi) çözücü tarafından uygulanmış gelir.
+  const bitmap = await heicTo({ blob: file, type: "bitmap" });
+  const canvas = document.createElement("canvas");
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0);
+  bitmap.close();
+
+  const encode = (type: string) =>
+    new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, QUALITY));
   // Safari canvas'tan WebP üretemiyor, sessizce PNG veriyor. Fotoğrafta PNG
   // gereksiz büyük olduğu için o durumda JPEG'e düşülüyor.
-  if (blob.type !== "image/webp") {
-    blob = await heicTo({ blob: file, type: "image/jpeg", quality: QUALITY });
-  }
+  let blob = await encode("image/webp");
+  if (blob?.type !== "image/webp") blob = await encode("image/jpeg");
+  if (!blob) throw new Error("Canvas görseli kodlayamadı");
+
   const extension = blob.type === "image/webp" ? "webp" : "jpg";
   const name = `${file.name.replace(/\.[^.]*$/, "")}.${extension}`;
   return new File([blob], name, { type: blob.type, lastModified: file.lastModified });
