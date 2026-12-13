@@ -141,6 +141,15 @@ Uç noktalar bilerek dar tutuldu: yalnızca çeviri, düzeltme ve yukarıdaki ü
 öneri görevini kabul ederler, serbest istem gönderilemez. Görsel önerisi
 yalnızca bu projenin Sanity CDN'indeki görselleri kabul eder.
 
+### iPhone fotoğrafları (HEIC)
+
+Chrome ve Firefox HEIC gösteremiyor. Sanity'ye ham HEIC gitmesin diye Studio'ya sürüklenen, yapıştırılan ya da
+seçilen HEIC dosyaları yüklenmeden önce tarayıcıda WebP'ye çevrilir (Safari'de
+JPEG'e; Safari canvas'tan WebP üretemiyor). Kod:
+`sanity/components/heic-upload.tsx` (`sanity.config.ts` →
+`studio.components.layout`). Çözücü (`heic-to`) yalnızca HEIC geldiğinde
+yüklenir. Sponsor logoları bilerek SVG/PNG/WebP/JPEG ile sınırlı.
+
 ## İçerik güncellemeleri
 
 Sayfalar statik üretilir ve Sanity verisi süresiz önbelleğe alınır. Studio'da

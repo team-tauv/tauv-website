@@ -7,6 +7,7 @@ import { sanityLanguages } from "./lib/locales";
 import { ProofreadAction } from "./sanity/actions/proofread";
 import { TranslateMissingAction } from "./sanity/actions/translate-missing";
 import { AiSuggestInput } from "./sanity/components/ai-suggest-input";
+import { HeicUploadLayout } from "./sanity/components/heic-upload";
 import { apiVersion, dataset, projectId, studioUrl } from "./sanity/env";
 import { schemaTypes } from "./sanity/schemas";
 import { singletonTypes, structure } from "./sanity/structure";
@@ -21,6 +22,11 @@ export default defineConfig({
     types: schemaTypes,
     // Tekil dokümanlar "Yeni oluştur" menüsünde görünmesin.
     templates: (prev) => prev.filter((template) => !singletonTypes.has(template.schemaType)),
+  },
+
+  // iPhone fotoğrafları (HEIC) yüklenmeden önce tarayıcıda WebP'ye çevrilir.
+  studio: {
+    components: { layout: HeicUploadLayout },
   },
 
   // Haber özeti, SEO açıklaması ve görsel alternatif metinlerinin altına
