@@ -14,7 +14,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { MemberCard } from "@/components/team/member-card";
 import { JsonLd } from "@/components/shared/json-ld";
 
-/** Beş departman × dil sayısı kadar sayfa, tamamı derleme anında üretilir. */
+/** Departman sayısı × dil sayısı kadar sayfa, tamamı derleme anında üretilir. */
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
     DEPARTMENT_VALUES.map((department) => ({ locale, department })),
@@ -29,14 +29,26 @@ export async function generateMetadata(props: {
 
   const [t, tSeo] = await Promise.all([
     getTranslations({ locale, namespace: "departments" }),
-    getTranslations({ locale, namespace: "seo.department" }),
+    getTranslations({ locale, namespace: "seo" }),
   ]);
+
+  const href = { pathname: "/about/[department]", params: { department } } as const;
+
+  // Danışman bir "ekip" değil; "{department} Ekibi" kalıbı ona uymuyor.
+  if (department === "advisor") {
+    return buildMetadata({
+      locale,
+      href,
+      title: tSeo("advisor.title"),
+      description: tSeo("advisor.description"),
+    });
+  }
 
   return buildMetadata({
     locale,
-    href: { pathname: "/about/[department]", params: { department } },
-    title: tSeo("title", { department: t(department) }),
-    description: tSeo("description", { department: t(department) }),
+    href,
+    title: tSeo("department.title", { department: t(department) }),
+    description: tSeo("department.description", { department: t(department) }),
   });
 }
 
@@ -87,7 +99,11 @@ export default async function DepartmentPage(props: {
         className="mt-8"
         eyebrow={tTeam("eyebrow")}
         title={t(department)}
-        description={tTeam("departmentDescription", { department: t(department) })}
+        description={
+          department === "advisor"
+            ? tTeam("departmentDescriptionAdvisor")
+            : tTeam("departmentDescription", { department: t(department) })
+        }
       />
 
       {members.length === 0 ? (

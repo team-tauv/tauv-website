@@ -63,6 +63,7 @@
     "allDepartments": "Tüm ekip",
     "backToTeam": "Takıma dön",
     "departmentDescription": "{department} ekibinde çalışan takım üyelerimiz.",
+    "departmentDescriptionAdvisor": "Takımımıza akademik rehberlik eden danışman hocamız.",
     "departmentEmpty": "Bu departmanda henüz kayıtlı üye yok.",
     "filterLabel": "Departmana göre filtrele",
     "empty": "Takım listesi yakında burada olacak."
@@ -153,6 +154,7 @@
     }
   },
   "departments": {
+    "advisor": "Akademik Danışman",
     "mechanical": "Mekanik",
     "electronics": "Elektronik",
     "software": "Yazılım",
@@ -237,6 +239,10 @@
     "contact": {
       "title": "İletişim: Sponsorluk ve Takıma Katılım",
       "description": "TAUV ile iletişime geçin: sponsorluk, iş birliği, basın veya takıma katılım için bize yazın. Türk-Alman Üniversitesi, Beykoz / İstanbul."
+    },
+    "advisor": {
+      "title": "Akademik Danışman",
+      "description": "TAUV akademik danışmanı: Türk-Alman Üniversitesi su altı robotiği takımına akademik rehberlik eden öğretim üyesi."
     },
     "department": {
       "title": "{department} Ekibi",

@@ -32,13 +32,16 @@ export const member = defineType({
       name: "major",
       title: "Bölüm",
       type: "internationalizedArrayString",
-      description: 'Okuduğu bölüm. Örn. "Makine Mühendisliği" / "Mechanical Engineering".',
+      description:
+        'Okuduğu bölüm; danışman için görev yaptığı bölüm. Örn. "Makine Mühendisliği" / "Mechanical Engineering".',
     }),
     defineField({
       name: "studyYear",
       title: "Sınıf",
       type: "string",
       options: { list: [...STUDY_YEARS] },
+      // Danışman öğretim üyesi için sınıf bilgisi anlamsız.
+      hidden: ({ document }) => document?.department === "advisor",
     }),
     defineField({
       name: "image",

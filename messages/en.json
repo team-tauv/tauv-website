@@ -63,6 +63,7 @@
     "allDepartments": "Whole team",
     "backToTeam": "Back to team",
     "departmentDescription": "Team members working in {department}.",
+    "departmentDescriptionAdvisor": "The faculty member who guides our team academically.",
     "departmentEmpty": "No members listed in this department yet.",
     "filterLabel": "Filter by department",
     "empty": "The team roster will appear here soon."
@@ -153,6 +154,7 @@
     }
   },
   "departments": {
+    "advisor": "Faculty Advisor",
     "mechanical": "Mechanical",
     "electronics": "Electronics",
     "software": "Software",
@@ -237,6 +239,10 @@
     "contact": {
       "title": "Contact: Sponsorship and Joining the Team",
       "description": "Get in touch with TAUV about sponsorship, collaboration, press or joining the team. Turkish-German University, Beykoz, Istanbul, Türkiye."
+    },
+    "advisor": {
+      "title": "Faculty Advisor",
+      "description": "TAUV's faculty advisor: the Turkish-German University faculty member who provides academic guidance to the underwater robotics team."
     },
     "department": {
       "title": "{department} Team",

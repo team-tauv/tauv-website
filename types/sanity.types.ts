@@ -201,7 +201,7 @@ export type Member = {
   _rev: string;
   name?: string;
   role?: InternationalizedArrayString;
-  department?: "mechanical" | "electronics" | "software" | "organization" | "mentors";
+  department?: "advisor" | "mechanical" | "electronics" | "software" | "organization" | "mentors";
   major?: InternationalizedArrayString;
   studyYear?: "prep" | "1" | "2" | "3" | "4" | "msc" | "phd" | "alumni";
   image?: {
@@ -744,7 +744,8 @@ export type VEHICLE_BY_SLUG_QUERY_RESULT = {
 export type MEMBERS_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
-  department: "electronics" | "mechanical" | "mentors" | "organization" | "software" | null;
+  department:
+    "advisor" | "electronics" | "mechanical" | "mentors" | "organization" | "software" | null;
   isCaptain: boolean | null;
   isLead: boolean | null;
   role: string | null;

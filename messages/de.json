@@ -63,6 +63,7 @@
     "allDepartments": "Gesamtes Team",
     "backToTeam": "Zurück zum Team",
     "departmentDescription": "Teammitglieder im Bereich {department}.",
+    "departmentDescriptionAdvisor": "Die Lehrkraft, die unser Team akademisch betreut.",
     "departmentEmpty": "In diesem Bereich sind noch keine Mitglieder eingetragen.",
     "filterLabel": "Nach Bereich filtern",
     "empty": "Die Teamliste erscheint hier in Kürze."
@@ -153,6 +154,7 @@
     }
   },
   "departments": {
+    "advisor": "Akademische Betreuung",
     "mechanical": "Mechanik",
     "electronics": "Elektronik",
     "software": "Software",
@@ -237,6 +239,10 @@
     "contact": {
       "title": "Kontakt: Sponsoring und Teambeitritt",
       "description": "Kontaktieren Sie TAUV zu Sponsoring, Zusammenarbeit, Presse oder Teambeitritt. Türkisch-Deutsche Universität, Beykoz, Istanbul, Türkei."
+    },
+    "advisor": {
+      "title": "Akademische Betreuung",
+      "description": "Akademische Betreuung von TAUV: die Lehrkraft der Türkisch-Deutschen Universität, die das Unterwasserrobotik-Team akademisch begleitet."
     },
     "department": {
       "title": "Bereich {department}",

@@ -15,6 +15,7 @@
 
 /** Sıra önemli: Studio menüsü ve site sekmeleri bu sırayla dizilir. */
 export const DEPARTMENTS = [
+  { value: "advisor", title: "Akademik Danışman" },
   { value: "mechanical", title: "Mekanik" },
   { value: "electronics", title: "Elektronik" },
   { value: "software", title: "Yazılım" },
