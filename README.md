@@ -77,22 +77,69 @@ Sanity tarafı listeyi aynı dosyadan okuduğu için ek iş gerektirmez.
 - **Link verirken** `next/link` değil `@/i18n/navigation` içindeki `Link`
   kullanılır; aksi hâlde locale kaybolur.
 
-### Otomatik çeviri (Studio)
+### Yapay zekâ araçları (Studio)
 
-Türkçe alanları doldurup dokümanın alt köşesindeki `⋯` menüsünden **"Eksik
-çevirileri doldur"** denince, boş bırakılmış İngilizce ve Almanca alanlar
-otomatik çevrilip **taslağa** yazılır. Dolu çeviriler korunur, yayınlama
-yapılmaz — metni gözden geçirip kendin yayınlarsın.
+Studio'da Gemini ile çalışan üç araç var. Hiçbiri yayınlama yapmaz: sonuç ya
+önce sana gösterilir ya da **taslağa** yazılır, gözden geçirip kendin
+yayınlarsın.
+
+**1. Yazımı düzelt** — dokümanın alt köşesindeki `⋯` menüsünde. Dokümandaki
+tüm Türkçe metinlerde yazım, noktalama ve dilbilgisi hatalarını bulur; metni
+yeniden yazmaz, anlamı değiştirmez. Önerilen düzeltmeler alan alan listelenir
+(kırmızı: silinecek, yeşil: eklenecek), yalnızca işaretli olanlar taslağa
+yazılır.
+
+**2. Eksik çevirileri doldur** — aynı menüde. Türkçe alanları doldurduktan
+sonra boş bırakılmış İngilizce ve Almanca alanları çevirip taslağa yazar. Dolu
+çeviriler korunur; elle düzeltilmiş bir metnin üzerine yazılmaz. Zengin metinde
+blok yapısı, bağlantılar ve görseller korunur, yalnızca metin parçaları
+çevrilir.
+
+Önerilen sıra: önce **Yazımı düzelt**, sonra **Eksik çevirileri doldur**.
+Düzeltme mevcut çevirileri güncellemez; çeviri zaten doluysa ilgili dildeki
+alanı silip çeviriyi yeniden çalıştırmak gerekir.
+
+**3. Alan önerileri** — bazı alanların altında **✨ … öner** düğmesi:
+
+| Alan                                 | Ne üretir                                                |
+| ------------------------------------ | -------------------------------------------------------- |
+| Haber › Özet                         | Haberin Türkçe içeriğinden 2–3 cümlelik özet             |
+| SEO › Meta açıklama                  | 140–160 karakterlik arama sonucu açıklaması              |
+| Görsellerin alternatif metni (`alt`) | Görsele bakarak ekran okuyucu için tek cümlelik açıklama |
+
+Öneri alana kendiliğinden yazılmaz; karakter sayısıyla birlikte gösterilir,
+**Kullan**, **Yeniden üret** ya da **Vazgeç** seçilir. Öneriler Türkçe üretilir;
+diğer diller için çeviri aracı kullanılır.
+
+#### Kurulum
 
 - Anahtar: `.env.local` içindeki `GEMINI_API_KEY`
   ([aistudio.google.com/apikey](https://aistudio.google.com/apikey), ücretsiz,
-  kredi kartı istemez). Anahtar yoksa yalnızca bu düğme çalışmaz.
-- Zengin metinde blok yapısı, bağlantılar ve görseller korunur; yalnızca metin
-  parçaları çevrilir.
-- Akış: `sanity/actions/translate-missing.tsx` (hangi alanlar eksik) →
-  `sanity/lib/translate-fields.ts` (topla/patch üret) → `app/api/translate`
-  (uç nokta) → `lib/translate.ts` (sağlayıcı). Sağlayıcı değişecekse tek
-  dokunulacak yer sonuncusu.
+  kredi kartı istemez). Canlı ortamda barındırma sağlayıcısının ortam
+  değişkenlerine de eklenmeli. Anahtar yoksa site çalışır, yalnızca bu
+  düğmeler hata verir.
+- Model: varsayılan `gemini-3.5-flash-lite`. Google modelleri belirli
+  aralıklarla kapatıyor; Studio'da "modeli bulunamadı" ya da erişim hatası
+  görürsen `GEMINI_MODEL` ile güncel bir model seç (ör. `gemini-4-hydrogen`).
+  Güncel liste: [ai.google.dev/gemini-api/docs/models](https://ai.google.dev/gemini-api/docs/models).
+- Kota: tüm araçlar toplamında IP başına dakikada 20 istek. Gemini kotası
+  dolarsa ücret çıkmaz, araç "bir dakika sonra tekrar deneyin" der.
+
+#### Kod nerede
+
+| Katman                        | Dosya                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------- |
+| Studio aksiyonları            | `sanity/actions/proofread.tsx`, `sanity/actions/translate-missing.tsx`                  |
+| Alan öneri düğmesi            | `sanity/components/ai-suggest-input.tsx` (`sanity.config.ts` → `form.components.input`) |
+| Metin toplama / patch üretme  | `sanity/lib/proofread-fields.ts`, `sanity/lib/translate-fields.ts`                      |
+| Uç noktalar                   | `app/api/ai/proofread`, `app/api/ai/suggest`, `app/api/translate`                       |
+| İstemler                      | `lib/ai-tasks.ts`, `lib/translate.ts`                                                   |
+| Gemini istemcisi              | `lib/gemini.ts` — sağlayıcı ya da model değişecekse tek dokunulacak yer                 |
+| Erişim kontrolü ve hız sınırı | `lib/api-guard.ts`                                                                      |
+
+Uç noktalar bilerek dar tutuldu: yalnızca çeviri, düzeltme ve yukarıdaki üç
+öneri görevini kabul ederler, serbest istem gönderilemez. Görsel önerisi
+yalnızca bu projenin Sanity CDN'indeki görselleri kabul eder.
 
 ## İçerik güncellemeleri
 
