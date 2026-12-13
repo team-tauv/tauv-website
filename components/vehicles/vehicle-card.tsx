@@ -42,7 +42,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
         </div>
 
         {vehicle.tagline ? (
-          <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{vehicle.tagline}</p>
+          <p className="text-muted-foreground mt-2 line-clamp-3 text-sm leading-relaxed">{vehicle.tagline}</p>
         ) : null}
 
         {vehicle.highlights && vehicle.highlights.length > 0 ? (

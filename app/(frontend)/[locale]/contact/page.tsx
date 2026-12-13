@@ -34,7 +34,7 @@ export default async function ContactPage(props: { params: Promise<{ locale: str
   const socials = resolveSocials(data?.socials);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24 lg:px-8">
       <SectionHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">

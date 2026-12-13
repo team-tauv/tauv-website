@@ -43,7 +43,7 @@ export default async function SponsorsPage(props: { params: Promise<{ locale: st
   const data = settings.data;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24 lg:px-8">
       {/* Sponsor bu sayfayı "karşılığında ne var" sorusuyla okuyor —
           katman/karşılık tablosu en üstte, kanıt (metrikler, dereceler) altında.
           "Destekçilerimiz" başlığı ise ait olduğu yerde: sponsor logolarının üstünde. */}
