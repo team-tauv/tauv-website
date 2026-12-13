@@ -171,6 +171,7 @@ export const COMPETITIONS_QUERY = defineQuery(`
     organizer,
     year,
     date,
+    endDate,
     rank,
     "location": coalesce(location[language == $locale][0].value, location[language == $defaultLocale][0].value),
     "result": coalesce(result[language == $locale][0].value, result[language == $defaultLocale][0].value),
@@ -194,6 +195,7 @@ export const TARGET_COMPETITIONS_QUERY = defineQuery(`
     organizer,
     year,
     date,
+    endDate,
     "location": coalesce(location[language == $locale][0].value, location[language == $defaultLocale][0].value),
     "goal": coalesce(goal[language == $locale][0].value, goal[language == $defaultLocale][0].value)
   }

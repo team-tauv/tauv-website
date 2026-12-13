@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { FadeIn } from "@/components/shared/fade-in";
 import { SanityImageCropped } from "@/components/shared/sanity-image";
 import { PortableText } from "@/components/shared/portable-text";
+import { formatCompetitionDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { COMPETITIONS_QUERY_RESULT } from "@/types/sanity.types";
 
@@ -52,7 +53,7 @@ export function Timeline({ competitions }: { competitions: Competitions }) {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <time dateTime={competition.date ?? undefined} className="eyebrow">
               {competition.date
-                ? format.dateTime(new Date(competition.date), { month: "long", year: "numeric" })
+                ? formatCompetitionDate(format, competition.date, competition.endDate)
                 : competition.year}
             </time>
 

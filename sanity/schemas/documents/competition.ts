@@ -30,10 +30,26 @@ export const competition = defineType({
     }),
     defineField({
       name: "date",
-      title: "Tarih",
+      title: "Başlangıç tarihi",
       type: "date",
-      description: "Zaman çizelgesinde sıralama için. Gün bilinmiyorsa ayın ilk günü yeter.",
+      description:
+        "Zaman çizelgesinde sıralama için. Tek günlükse ya da gün bilinmiyorsa yalnızca bunu " +
+        "doldurun (gün bilinmiyorsa ayın ilk günü yeter); sitede ay ve yıl gösterilir.",
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "endDate",
+      title: "Bitiş tarihi",
+      type: "date",
+      description:
+        'Birden fazla gün süren yarışmalar için. Doluysa sitede aralık gösterilir: "12–16 Eylül 2026".',
+      validation: (rule) =>
+        rule.custom((endDate, context) => {
+          const start = (context.parent as { date?: string } | undefined)?.date;
+          if (!endDate || !start) return true;
+          // ISO tarih dizgeleri (YYYY-MM-DD) sözlük sırasıyla kronolojik.
+          return endDate >= start ? true : "Bitiş tarihi başlangıç tarihinden önce olamaz.";
+        }),
     }),
     defineField({
       name: "location",

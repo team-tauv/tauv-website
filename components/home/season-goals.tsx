@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/shared/fade-in";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { formatCompetitionDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { TARGET_COMPETITIONS_QUERY_RESULT } from "@/types/sanity.types";
 
@@ -76,7 +77,7 @@ export function SeasonGoals({ targets }: { targets: Targets }) {
                     className="inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
                     <CalendarDays className="size-3.5" aria-hidden />
-                    {format.dateTime(new Date(target.date), { month: "long", year: "numeric" })}
+                    {formatCompetitionDate(format, target.date, target.endDate)}
                   </time>
                 ) : null}
                 {target.location ? (
